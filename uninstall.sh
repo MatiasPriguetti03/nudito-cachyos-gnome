@@ -14,7 +14,11 @@ echo "──● Desinstalando Nudito GNOME..."
 
 rm -f "$CONFIG_DIR/gtk-4.0/gtk.css" "$CONFIG_DIR/gtk-4.0/gtk-dark.css"
 rm -f "$CONFIG_DIR/gtk-3.0/gtk.css"
-rm -rf "$HOME/.themes/Nudito-Light" "$HOME/.themes/Nudito-Dark"
+rm -rf "$HOME/.themes/Nudito-Light" "$HOME/.themes/Nudito-Dark" \
+       "$DATA_DIR/themes/Nudito-Light" "$DATA_DIR/themes/Nudito-Dark"
+if command -v dconf >/dev/null 2>&1; then
+  dconf reset /org/gnome/shell/extensions/user-theme/name 2>/dev/null || true
+fi
 rm -rf "$DATA_DIR/icons/Nudito"
 rm -rf "$DATA_DIR/backgrounds/nudito"
 rm -f "$DATA_DIR/gnome-background-properties/nudito.xml"

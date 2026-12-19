@@ -101,13 +101,18 @@ mkdir -p "$CONFIG_DIR/autostart"
 cp "$SCRIPT_DIR/widget/nudito-ahora.desktop" "$CONFIG_DIR/autostart/nudito-ahora.desktop"
 echo "  ✓ Widget Nudito · Ahora agregado al inicio automático"
 
-# 8. Habilitar User Themes y reaplicar nudito-tema
-if command -v gnome-extensions >/dev/null 2>&1; then
-  gnome-extensions enable user-theme@gnome-shell-extensions.gcampax.github.com 2>/dev/null || true
-fi
-if [[ -x "$HOME/.local/bin/nudito-tema" ]]; then
-  "$HOME/.local/bin/nudito-tema" "$MODO"
-fi
+# 8. Sincronizar temas de GNOME Shell (barra superior + pantalla de bloqueo) y nudito-tema
+mkdir -p "$HOME/.themes" "$DATA_DIR/themes" "$DATA_DIR/backgrounds/nudito" "$HOME/.local/bin"
+cp "$SCRIPT_DIR/wallpapers/"*.jpg "$DATA_DIR/backgrounds/nudito/"
+rm -rf "$HOME/.themes/Nudito-Light" "$HOME/.themes/Nudito-Dark" \
+       "$DATA_DIR/themes/Nudito-Light" "$DATA_DIR/themes/Nudito-Dark"
+cp -r "$SCRIPT_DIR/themes/Nudito-Light" "$HOME/.themes/"
+cp -r "$SCRIPT_DIR/themes/Nudito-Dark" "$HOME/.themes/"
+cp -r "$SCRIPT_DIR/themes/Nudito-Light" "$DATA_DIR/themes/"
+cp -r "$SCRIPT_DIR/themes/Nudito-Dark" "$DATA_DIR/themes/"
+install -m 755 "$SCRIPT_DIR/bin/nudito-tema" "$HOME/.local/bin/nudito-tema"
+
+"$HOME/.local/bin/nudito-tema" "$MODO"
 
 # 9. GDM opcional
 if [[ "$CON_GDM" == "--con-gdm" ]]; then
@@ -115,6 +120,13 @@ if [[ "$CON_GDM" == "--con-gdm" ]]; then
 fi
 
 echo ""
-echo "✓ Todo el resto quedó aplicado."
-echo "  Nota: si acabás de instalar User Themes por primera vez en Wayland,"
-echo "  cerrá sesión y volvé a entrar para que GNOME Shell cargue la barra píldora."
+echo "──● Verificación de GNOME Shell (barra superior + pantalla de bloqueo):"
+if command -v gnome-extensions >/dev/null 2>&1; then
+  gnome-extensions info user-theme@gnome-shell-extensions.gcampax.github.com 2>/dev/null | grep -E "Name|State|Enabled" || echo "  (User Themes no encontrado)"
+fi
+if command -v dconf >/dev/null 2>&1; then
+  echo "  Tema Shell en dconf: $(dconf read /org/gnome/shell/extensions/user-theme/name)"
+fi
+echo ""
+echo "✓ Listo. Probá bloquear con Super+L para ver la pantalla de bloqueo Nudito."
+echo "  Si la barra superior todavía no cambió, cerrá sesión y volvé a entrar una vez."

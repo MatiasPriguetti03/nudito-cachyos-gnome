@@ -1,3 +1,5 @@
+@import url("resource:///org/gnome/shell/theme/gnome-shell.css");
+
 /* ==========================================================================
    Nudito-Dark · GNOME Shell Theme (GNOME 46–49 / CachyOS)
    Paleta: Papel #1B1416 · Tarjeta #261D20 · Tinta #F6EDE8
@@ -11,27 +13,30 @@ stage {
 }
 
 /* ---------- Barra superior flotante estilo píldora Nudito ---------- */
-#panel {
+#panel,
+#panel.solid,
+#panel.overview,
+#panel.lock-screen,
+#panel.unlock-screen,
+#panel.login-screen {
   background-color: #261D20;
   color: #F6EDE8;
-  border: 1.5px solid #3A2E31;
-  border-radius: 999px;
-  margin: 8px 14px 0px 14px;
+  border: 2px solid #3A2E31;
+  border-radius: 20px;
+  margin: 6px 12px 0px 12px;
   height: 36px;
   padding: 0 8px;
   box-shadow: none;
   font-weight: 600;
 }
 
-#panel.overview {
-  background-color: #261D20;
-  border-color: #3A2E31;
-}
-
-#panel .panel-button {
+#panel .panel-button,
+#panel.solid .panel-button,
+#panel.lock-screen .panel-button,
+#panel.unlock-screen .panel-button {
   color: #F6EDE8;
-  border-radius: 999px;
-  margin: 3px 2px;
+  border-radius: 16px;
+  margin: 2px;
   padding: 0 10px;
   -natural-hpadding: 10px;
   transition-duration: 150ms;
@@ -39,7 +44,8 @@ stage {
 
 #panel .panel-button:hover,
 #panel .panel-button:active,
-#panel .panel-button:checked {
+#panel .panel-button:checked,
+#panel .panel-button:focus {
   background-color: #3A1E24;
   color: #FF8A98;
   box-shadow: none;
@@ -51,21 +57,143 @@ stage {
   color: #F6EDE8;
 }
 
-/* Indicador de escritorio activo: el hilo rojo */
+#panel .system-status-icon,
+#panel .app-menu-icon {
+  color: #F6EDE8;
+}
+
 #panel .workspace-dot {
   background-color: #3A2E31;
-  border-radius: 999px;
+  border-radius: 99px;
 }
 
 #panel .workspace-dot.active {
   background-color: #E8485C;
 }
 
+/* ---------- Pantalla de bloqueo (Lock Screen · Nudito Oscuro) ---------- */
+#lockDialogGroup,
+.unlock-dialog {
+  background-color: #1B1416;
+  background-image: url("lockscreen.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #F6EDE8;
+}
+
+.unlock-dialog-clock {
+  color: #F6EDE8;
+  spacing: 8px;
+}
+
+.unlock-dialog-clock-time {
+  font-family: "Mulish", "DM Sans", sans-serif;
+  font-weight: 800;
+  font-size: 72pt;
+  color: #F6EDE8;
+  text-shadow: none;
+}
+
+.unlock-dialog-clock-date {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 600;
+  font-size: 15pt;
+  color: #BCAEAA;
+  text-shadow: none;
+}
+
+.unlock-dialog-clock-hint {
+  font-family: "DM Sans", sans-serif;
+  font-size: 10.5pt;
+  font-weight: 600;
+  color: #BCAEAA;
+  background-color: #261D20;
+  border: 1px solid #3A2E31;
+  border-radius: 99px;
+  padding: 6px 18px;
+  margin-top: 24px;
+  text-shadow: none;
+}
+
+.unlock-dialog .user-icon,
+.login-dialog-user-list-item .user-icon {
+  border: 2px solid #E8485C;
+  background-color: #261D20;
+  color: #F6EDE8;
+  box-shadow: none;
+}
+
+.login-dialog-username,
+.user-widget-label {
+  font-family: "Mulish", "DM Sans", sans-serif;
+  font-weight: 800;
+  color: #F6EDE8;
+  text-shadow: none;
+}
+
+.login-dialog-prompt-label {
+  color: #BCAEAA;
+  font-weight: 600;
+}
+
+.login-dialog-prompt-entry,
+.unlock-dialog StEntry {
+  background-color: #261D20;
+  color: #F6EDE8;
+  caret-color: #E8485C;
+  border: 2px solid #3A2E31;
+  border-radius: 99px;
+  padding: 10px 18px;
+  box-shadow: none;
+}
+
+.login-dialog-prompt-entry:focus,
+.unlock-dialog StEntry:focus {
+  border: 2px solid #E8485C;
+  box-shadow: none;
+}
+
+.login-dialog-prompt-entry StLabel.hint-text,
+.unlock-dialog StEntry StLabel.hint-text {
+  color: #BCAEAA;
+}
+
+.unlock-dialog .button,
+.login-dialog-button,
+.cancel-button,
+.switch-user-button,
+.login-dialog-session-list-button {
+  background-color: #261D20;
+  color: #F6EDE8;
+  border: 1px solid #3A2E31;
+  border-radius: 99px;
+  box-shadow: none;
+}
+
+.unlock-dialog .button:hover,
+.login-dialog-button:hover,
+.cancel-button:hover,
+.switch-user-button:hover {
+  background-color: #3A1E24;
+  color: #FF8A98;
+  border-color: #E8485C;
+}
+
+.unlock-dialog-notifications-container .notification,
+.unlock-dialog-notifications-container .notification-source-title {
+  background-color: #261D20;
+  color: #F6EDE8;
+  border: 1px solid #3A2E31;
+  border-radius: 22px;
+  box-shadow: none;
+}
+
 /* ---------- Menús emergentes y Quick Settings (Tarjetas Nudito) ---------- */
 .popup-menu-boxpointer {
-  -arrow-border-radius: 24px;
+  -arrow-border-radius: 22px;
   -arrow-background-color: #261D20;
-  -arrow-border-width: 1.5px;
+  -arrow-border-width: 1px;
   -arrow-border-color: #3A2E31;
   -arrow-base: 0px;
   -arrow-rise: 0px;
@@ -75,7 +203,7 @@ stage {
 .quick-settings {
   background-color: #261D20;
   color: #F6EDE8;
-  border: 1.5px solid #3A2E31;
+  border: 2px solid #3A2E31;
   border-radius: 24px;
   padding: 14px;
   box-shadow: none;
@@ -98,14 +226,13 @@ stage {
   height: 1px;
 }
 
-/* Toggles de Quick Settings: píldoras suaves, activo en Hilo rojo */
 .quick-toggle,
 .quick-menu-toggle .quick-toggle,
 .quick-menu-toggle .quick-toggle-arrow {
   background-color: #1B1416;
   color: #F6EDE8;
-  border: 1.5px solid #3A2E31;
-  border-radius: 999px;
+  border: 1px solid #3A2E31;
+  border-radius: 99px;
   box-shadow: none;
 }
 
@@ -135,7 +262,7 @@ stage {
 .datemenu-today-button,
 .message-list {
   background-color: #1B1416;
-  border: 1.5px solid #3A2E31;
+  border: 1px solid #3A2E31;
   border-radius: 20px;
   color: #F6EDE8;
   box-shadow: none;
@@ -143,7 +270,7 @@ stage {
 
 .calendar-day-base {
   color: #F6EDE8;
-  border-radius: 999px;
+  border-radius: 99px;
 }
 
 .calendar-day-base:hover {
@@ -168,7 +295,7 @@ stage {
 .message {
   background-color: #261D20;
   color: #F6EDE8;
-  border: 1.5px solid #3A2E31;
+  border: 2px solid #3A2E31;
   border-radius: 24px;
   box-shadow: none;
   padding: 12px 16px;
@@ -177,8 +304,8 @@ stage {
 .notification-banner .notification-button {
   background-color: #1B1416;
   color: #F6EDE8;
-  border: 1.5px solid #3A2E31;
-  border-radius: 999px;
+  border: 1px solid #3A2E31;
+  border-radius: 99px;
   font-weight: 600;
 }
 
@@ -192,7 +319,7 @@ stage {
 #dash .dash-background,
 #dashtodockContainer .dash-background {
   background-color: #261D20;
-  border: 1.5px solid #3A2E31;
+  border: 2px solid #3A2E31;
   border-radius: 28px;
   box-shadow: none;
   padding: 6px 10px;
@@ -202,13 +329,13 @@ stage {
   background-color: #E8485C;
   width: 14px;
   height: 3px;
-  border-radius: 999px;
+  border-radius: 99px;
 }
 
 .dash-label {
   background-color: #F6EDE8;
   color: #1B1416;
-  border-radius: 999px;
+  border-radius: 99px;
   padding: 5px 12px;
   font-weight: 700;
   box-shadow: none;
@@ -222,8 +349,8 @@ stage {
 .search-entry {
   background-color: #261D20;
   color: #F6EDE8;
-  border: 1.5px solid #3A2E31;
-  border-radius: 999px;
+  border: 2px solid #3A2E31;
+  border-radius: 99px;
   padding: 10px 18px;
   box-shadow: none;
 }
@@ -237,12 +364,12 @@ stage {
   color: #BCAEAA;
 }
 
-/* ---------- OSD (Volumen / Brillo) ---------- */
+/* ---------- OSD & Switcher ---------- */
 .osd-window {
   background-color: #261D20;
   color: #F6EDE8;
-  border: 1.5px solid #3A2E31;
-  border-radius: 999px;
+  border: 2px solid #3A2E31;
+  border-radius: 99px;
   box-shadow: none;
 }
 
@@ -251,11 +378,10 @@ stage {
   -barlevel-active-background-color: #E8485C;
 }
 
-/* ---------- Switcher Alt+Tab ---------- */
 .switcher-list {
   background-color: #261D20;
   color: #F6EDE8;
-  border: 1.5px solid #3A2E31;
+  border: 2px solid #3A2E31;
   border-radius: 26px;
   box-shadow: none;
 }

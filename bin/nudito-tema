@@ -70,7 +70,32 @@ accent_gnome() {
   esac
 }
 
+aplicar_shell_theme() {
+  local tema_shell="$1"
+  local ext_id="user-theme@gnome-shell-extensions.gcampax.github.com"
+
+  if command -v gsettings >/dev/null 2>&1; then
+    gsettings set org.gnome.shell disable-user-extensions false 2>/dev/null || true
+  fi
+
+  if command -v gnome-extensions >/dev/null 2>&1; then
+    if gnome-extensions list 2>/dev/null | grep -q "$ext_id"; then
+      gnome-extensions enable "$ext_id" 2>/dev/null || true
+    else
+      echo "⚠ La extensión 'User Themes' no está instalada. Instalala con:"
+      echo "  sudo pacman -S gnome-shell-extensions"
+    fi
+  fi
+
+  if command -v dconf >/dev/null 2>&1; then
+    dconf write /org/gnome/shell/extensions/user-theme/name "'${tema_shell}'"
+  else
+    gsettings set org.gnome.shell.extensions.user-theme name "$tema_shell" 2>/dev/null || true
+  fi
+}
+
 mkdir -p "$GTK4_DIR" "$GTK3_DIR"
+WALL_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/backgrounds/nudito"
 
 if [[ "$MODO" == "oscuro" ]]; then
   { cat "$DATA_DIR/gtk-4.0/nudito-oscuro.css"; obtener_override_gtk4 oscuro "$COLOR"; } > "$GTK4_DIR/gtk.css"
@@ -80,8 +105,9 @@ if [[ "$MODO" == "oscuro" ]]; then
   gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' || true
   gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark' || true
   gsettings set org.gnome.desktop.interface accent-color "$(accent_gnome "$COLOR")" 2>/dev/null || true
-  gsettings set org.gnome.shell.extensions.user-theme name 'Nudito-Dark' 2>/dev/null || true
+  gsettings set org.gnome.desktop.screensaver picture-uri "file://$WALL_DIR/nudito-lockscreen.jpg" 2>/dev/null || true
   gsettings set org.gnome.TextEditor style-scheme 'nudito-oscuro' 2>/dev/null || true
+  aplicar_shell_theme 'Nudito-Dark'
 
   if [[ -d "$KITTY_DIR" ]] && [[ -f "$DATA_DIR/terminal/kitty-nudito-oscuro.conf" ]]; then
     cp "$DATA_DIR/terminal/kitty-nudito-oscuro.conf" "$KITTY_DIR/nudito-theme.conf"
@@ -94,7 +120,7 @@ if [[ "$MODO" == "oscuro" ]]; then
     fish -c 'yes | fish_config theme save "Nudito Oscuro"' >/dev/null 2>&1 || true
   fi
 
-  echo "✓ Nudito Oscuro activado (acento: $COLOR)."
+  echo "✓ Nudito Oscuro activado (acento: $COLOR · Shell: Nudito-Dark)."
 else
   { cat "$DATA_DIR/gtk-4.0/nudito-claro.css"; obtener_override_gtk4 claro "$COLOR"; } > "$GTK4_DIR/gtk.css"
   cp "$DATA_DIR/gtk-4.0/nudito-oscuro.css" "$GTK4_DIR/gtk-dark.css"
@@ -103,8 +129,9 @@ else
   gsettings set org.gnome.desktop.interface color-scheme 'default' || true
   gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita' || true
   gsettings set org.gnome.desktop.interface accent-color "$(accent_gnome "$COLOR")" 2>/dev/null || true
-  gsettings set org.gnome.shell.extensions.user-theme name 'Nudito-Light' 2>/dev/null || true
+  gsettings set org.gnome.desktop.screensaver picture-uri "file://$WALL_DIR/nudito-lockscreen-claro.jpg" 2>/dev/null || true
   gsettings set org.gnome.TextEditor style-scheme 'nudito-claro' 2>/dev/null || true
+  aplicar_shell_theme 'Nudito-Light'
 
   if [[ -d "$KITTY_DIR" ]] && [[ -f "$DATA_DIR/terminal/kitty-nudito-claro.conf" ]]; then
     cp "$DATA_DIR/terminal/kitty-nudito-claro.conf" "$KITTY_DIR/nudito-theme.conf"
@@ -117,5 +144,5 @@ else
     fish -c 'yes | fish_config theme save "Nudito Claro"' >/dev/null 2>&1 || true
   fi
 
-  echo "✓ Nudito Claro activado (acento: $COLOR)."
+  echo "✓ Nudito Claro activado (acento: $COLOR · Shell: Nudito-Light)."
 fi

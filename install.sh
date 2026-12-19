@@ -44,9 +44,14 @@ sed "s|__WALLPAPER_DIR__|$WALL_DIR|g" \
   "$SCRIPT_DIR/wallpapers/nudito-wallpaper.xml.template" \
   > "$DATA_DIR/gnome-background-properties/nudito.xml"
 
-# 3. Temas de GNOME Shell (Nudito-Light y Nudito-Dark)
+# 3. Temas de GNOME Shell (Nudito-Light y Nudito-Dark en ~/.themes y ~/.local/share/themes)
+mkdir -p "$HOME/.themes" "$DATA_DIR/themes"
+rm -rf "$HOME/.themes/Nudito-Light" "$HOME/.themes/Nudito-Dark" \
+       "$DATA_DIR/themes/Nudito-Light" "$DATA_DIR/themes/Nudito-Dark"
 cp -r "$SCRIPT_DIR/themes/Nudito-Light" "$HOME/.themes/"
 cp -r "$SCRIPT_DIR/themes/Nudito-Dark" "$HOME/.themes/"
+cp -r "$SCRIPT_DIR/themes/Nudito-Light" "$DATA_DIR/themes/"
+cp -r "$SCRIPT_DIR/themes/Nudito-Dark" "$DATA_DIR/themes/"
 
 # 4. Pack de íconos Nudito (carpetas con hilo rojo + símbolo Nudito)
 rm -rf "$DATA_DIR/icons/Nudito"
