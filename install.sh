@@ -76,7 +76,7 @@ if command -v curl >/dev/null 2>&1; then
   echo "──● Descargando tipografías Mulish y DM Sans (Google Fonts)..."
   curl -fsSL "https://github.com/google/fonts/raw/main/ofl/mulish/Mulish%5Bwght%5D.ttf" \
     -o "$DATA_DIR/fonts/Nudito/Mulish.ttf" || true
-  curl -fsSL "https://github.com/google/fonts/raw/main/ofl/dmsans/DMSans%5Bwght%5D.ttf" \
+  curl -fsSL "https://github.com/google/fonts/raw/main/ofl/dmsans/DMSans%5Bopsz,wght%5D.ttf" \
     -o "$DATA_DIR/fonts/Nudito/DMSans.ttf" || true
   fc-cache -f "$DATA_DIR/fonts/Nudito" 2>/dev/null || true
 fi
@@ -146,7 +146,7 @@ if command -v gsettings >/dev/null 2>&1; then
   fi
   gsettings set org.gnome.desktop.interface font-name 'DM Sans 11' || true
   gsettings set org.gnome.desktop.interface document-font-name 'DM Sans 11' || true
-  gsettings set org.gnome.wm.preferences titlebar-font 'Mulish Bold 11' || true
+  gsettings set org.gnome.desktop.wm.preferences titlebar-font 'Mulish Bold 11' || true
 
   gnome-extensions enable user-theme@gnome-shell-extensions.gcampax.github.com 2>/dev/null || true
 
