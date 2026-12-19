@@ -1,0 +1,28 @@
+/* Nudito · GTK3 Modo Claro */
+@define-color theme_bg_color #FAF5F0;
+@define-color theme_fg_color #241A1C;
+@define-color theme_base_color #FFFDFA;
+@define-color theme_text_color #241A1C;
+@define-color theme_selected_bg_color #CC2336;
+@define-color theme_selected_fg_color #FFFDFA;
+@define-color insensitive_bg_color #F2EAE2;
+@define-color insensitive_fg_color #6B5D5D;
+@define-color borders #EBE1D9;
+@define-color warning_color #F5B841;
+@define-color error_color #A8182D;
+@define-color success_color #0E7C55;
+
+headerbar {
+  background: #FAF5F0;
+  color: #241A1C;
+  border-bottom: 1.5px solid #EBE1D9;
+  box-shadow: none;
+}
+
+button.suggested-action {
+  background: #CC2336;
+  color: #FFFDFA;
+  border-radius: 999px;
+  border: none;
+  box-shadow: none;
+}

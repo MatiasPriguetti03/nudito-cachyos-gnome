@@ -1,0 +1,32 @@
+# Nudito Claro · Alacritty (CachyOS)
+[colors.primary]
+background = "#FAF5F0"
+foreground = "#241A1C"
+
+[colors.cursor]
+text = "#FAF5F0"
+cursor = "#CC2336"
+
+[colors.selection]
+text = "#FFFDFA"
+background = "#CC2336"
+
+[colors.normal]
+black   = "#241A1C"
+red     = "#CC2336"
+green   = "#0E7C55"
+yellow  = "#C98A1B"
+blue    = "#2F3B73"
+magenta = "#6A4C93"
+cyan    = "#1E6B73"
+white   = "#EBE1D9"
+
+[colors.bright]
+black   = "#6B5D5D"
+red     = "#A8182D"
+green   = "#3F6B4A"
+yellow  = "#F5B841"
+blue    = "#44549B"
+magenta = "#8262AE"
+cyan    = "#2A8690"
+white   = "#FFFDFA"

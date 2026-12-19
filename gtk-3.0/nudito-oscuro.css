@@ -1,0 +1,28 @@
+/* Nudito · GTK3 Modo Oscuro */
+@define-color theme_bg_color #1B1416;
+@define-color theme_fg_color #F6EDE8;
+@define-color theme_base_color #261D20;
+@define-color theme_text_color #F6EDE8;
+@define-color theme_selected_bg_color #E8485C;
+@define-color theme_selected_fg_color #1B1416;
+@define-color insensitive_bg_color #21181B;
+@define-color insensitive_fg_color #BCAEAA;
+@define-color borders #3A2E31;
+@define-color warning_color #F5B841;
+@define-color error_color #FF8A98;
+@define-color success_color #4CC594;
+
+headerbar {
+  background: #1B1416;
+  color: #F6EDE8;
+  border-bottom: 1.5px solid #3A2E31;
+  box-shadow: none;
+}
+
+button.suggested-action {
+  background: #E8485C;
+  color: #1B1416;
+  border-radius: 999px;
+  border: none;
+  box-shadow: none;
+}

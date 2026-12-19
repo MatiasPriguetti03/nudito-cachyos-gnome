@@ -1,0 +1,32 @@
+# Nudito Oscuro · Alacritty (CachyOS)
+[colors.primary]
+background = "#1B1416"
+foreground = "#F6EDE8"
+
+[colors.cursor]
+text = "#1B1416"
+cursor = "#E8485C"
+
+[colors.selection]
+text = "#1B1416"
+background = "#E8485C"
+
+[colors.normal]
+black   = "#261D20"
+red     = "#E8485C"
+green   = "#4CC594"
+yellow  = "#F5B841"
+blue    = "#98A8F0"
+magenta = "#B89EE8"
+cyan    = "#7AC4CC"
+white   = "#F6EDE8"
+
+[colors.bright]
+black   = "#BCAEAA"
+red     = "#FF8A98"
+green   = "#8BC99B"
+yellow  = "#F7CE76"
+blue    = "#B7C3F5"
+magenta = "#CBB8EE"
+cyan    = "#9AD3DA"
+white   = "#FFFDFA"

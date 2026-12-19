@@ -1,0 +1,28 @@
+# Nudito Claro · Tema para Fish Shell (shell por defecto en CachyOS)
+# Instalar: cp fish/Nudito\ Claro.theme ~/.config/fish/themes/ && fish_config theme save "Nudito Claro"
+
+fish_color_normal 241A1C
+fish_color_command 2F3B73 --bold
+fish_color_keyword CC2336 --bold
+fish_color_quote 0E7C55
+fish_color_redirection 6A4C93
+fish_color_end 6B5D5D
+fish_color_error A8182D
+fish_color_param 241A1C
+fish_color_comment 6B5D5D --italics
+fish_color_selection --background=FDE7E6
+fish_color_operator 1E6B73
+fish_color_escape 7A5440
+fish_color_autosuggestion 9A8B88
+fish_color_cwd CC2336 --bold
+fish_color_cwd_root A8182D --bold
+fish_color_user 0E7C55
+fish_color_host 2F3B73
+fish_color_cancel 6B5D5D
+fish_color_search_match --background=FDF0D5
+
+fish_pager_color_progress 6B5D5D
+fish_pager_color_prefix CC2336 --bold
+fish_pager_color_completion 241A1C
+fish_pager_color_description 6B5D5D
+fish_pager_color_selected_background --background=FDE7E6

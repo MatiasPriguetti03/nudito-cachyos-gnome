@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
+<wallpapers>
+  <wallpaper deleted="false">
+    <name>Nudito · El hilo rojo</name>
+    <filename>__WALLPAPER_DIR__/nudito-claro.jpg</filename>
+    <filename-dark>__WALLPAPER_DIR__/nudito-oscuro.jpg</filename-dark>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#FAF5F0</pcolor>
+    <scolor>#1B1416</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Nudito · Dos carretes (Descanso)</name>
+    <filename>__WALLPAPER_DIR__/nudito-lockscreen.jpg</filename>
+    <filename-dark>__WALLPAPER_DIR__/nudito-lockscreen.jpg</filename-dark>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#1B1416</pcolor>
+    <scolor>#1B1416</scolor>
+  </wallpaper>
+</wallpapers>

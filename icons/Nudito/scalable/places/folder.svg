@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Carpeta Nudito: papel cálido + lápiz durazno/cacao + un único hilo rojo con nudo -->
+  <path d="M8 16 C8 12.7 10.7 10 14 10 L25.5 10 C27.2 10 28.8 10.8 29.8 12.1 L32.2 15.2 C32.8 16 33.7 16.5 34.7 16.5 L50 16.5 C53.3 16.5 56 19.2 56 22.5 L56 48 C56 51.3 53.3 54 50 54 L14 54 C10.7 54 8 51.3 8 48 Z"
+        fill="#EFE4D9" stroke="#C89F88" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="8" y="21" width="48" height="33" rx="7"
+        fill="#FFFDFA" stroke="#C89F88" stroke-width="2"/>
+  <!-- Un único hilo rojo cruzando la carpeta con un nudito al centro -->
+  <path d="M8 39 C18 37.2, 24 38.5, 29.5 39 C31.5 39.2, 33 36.2, 30.8 35.8 C28.6 35.4, 28.4 39.8, 31.2 40.3 C33.8 40.7, 35.2 38.6, 37.5 38.4 C44 37.8, 49.5 39.4, 56 38.2"
+        fill="none" stroke="#CC2336" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Punta suelta corta del nudo -->
+  <path d="M31.5 40.2 C33 42.6, 35.5 43.2, 37 42.1"
+        fill="none" stroke="#CC2336" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

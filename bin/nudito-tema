@@ -1,0 +1,121 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# ==========================================================================
+# Cambia todo el escritorio CachyOS GNOME entre Nudito Claro y Nudito Oscuro,
+# con soporte opcional para los 6 colores de persona de Nudito:
+#   hilo (defecto), noche, miel, musgo, violeta, petroleo, cacao
+#
+# Uso:
+#   nudito-tema [claro|oscuro|toggle] [hilo|noche|miel|musgo|violeta|petroleo|cacao]
+# ==========================================================================
+
+MODO="${1:-toggle}"
+COLOR="${2:-hilo}"
+DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/nudito-gnome"
+GTK4_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/gtk-4.0"
+GTK3_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/gtk-3.0"
+KITTY_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/kitty"
+ALACRITTY_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/alacritty"
+
+if [[ "$MODO" == "toggle" ]]; then
+  ACTUAL="$(gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null || echo "'default'")"
+  if [[ "$ACTUAL" == *"prefer-dark"* ]]; then
+    MODO="claro"
+  else
+    MODO="oscuro"
+  fi
+fi
+
+if [[ "$MODO" != "claro" && "$MODO" != "oscuro" ]]; then
+  echo "Uso: nudito-tema [claro|oscuro|toggle] [hilo|noche|miel|musgo|violeta|petroleo|cacao]"
+  exit 1
+fi
+
+# Paletas de persona (idénticas a apps/web/src/estilos/app.css)
+obtener_override_gtk4() {
+  local modo="$1" color="$2"
+  [[ "$color" == "hilo" ]] && return 0
+
+  if [[ "$modo" == "claro" ]]; then
+    case "$color" in
+      noche)    printf '\n@define-color window_bg_color #F4F5FA;\n@define-color headerbar_bg_color #F4F5FA;\n@define-color card_bg_color #FDFDFF;\n@define-color accent_bg_color #2F3B73;\n@define-color accent_fg_color #FFFDFA;\n@define-color accent_color #2F3B73;\n' ;;
+      miel)     printf '\n@define-color window_bg_color #FBF6EB;\n@define-color headerbar_bg_color #FBF6EB;\n@define-color card_bg_color #FFFEFA;\n@define-color accent_bg_color #F5B841;\n@define-color accent_fg_color #241A1C;\n@define-color accent_color #8A5600;\n' ;;
+      musgo)    printf '\n@define-color window_bg_color #F3F7F4;\n@define-color headerbar_bg_color #F3F7F4;\n@define-color card_bg_color #FCFDFC;\n@define-color accent_bg_color #3F6B4A;\n@define-color accent_fg_color #FFFDFA;\n@define-color accent_color #2F5539;\n' ;;
+      violeta)  printf '\n@define-color window_bg_color #F7F4FA;\n@define-color headerbar_bg_color #F7F4FA;\n@define-color card_bg_color #FEFCFF;\n@define-color accent_bg_color #6A4C93;\n@define-color accent_fg_color #FFFDFA;\n@define-color accent_color #5C3F84;\n' ;;
+      petroleo) printf '\n@define-color window_bg_color #F2F7F7;\n@define-color headerbar_bg_color #F2F7F7;\n@define-color card_bg_color #FCFEFE;\n@define-color accent_bg_color #1E6B73;\n@define-color accent_fg_color #FFFDFA;\n@define-color accent_color #175960;\n' ;;
+      cacao)    printf '\n@define-color window_bg_color #F9F4F0;\n@define-color headerbar_bg_color #F9F4F0;\n@define-color card_bg_color #FFFDFA;\n@define-color accent_bg_color #7A5440;\n@define-color accent_fg_color #FFFDFA;\n@define-color accent_color #6B4735;\n' ;;
+    esac
+  else
+    case "$color" in
+      noche)    printf '\n@define-color window_bg_color #161822;\n@define-color headerbar_bg_color #161822;\n@define-color card_bg_color #1F2230;\n@define-color accent_bg_color #98A8F0;\n@define-color accent_fg_color #141726;\n@define-color accent_color #B7C3F5;\n' ;;
+      miel)     printf '\n@define-color window_bg_color #1E1A14;\n@define-color headerbar_bg_color #1E1A14;\n@define-color card_bg_color #29231B;\n@define-color accent_bg_color #F5C45E;\n@define-color accent_fg_color #241A1C;\n@define-color accent_color #F7CE76;\n' ;;
+      musgo)    printf '\n@define-color window_bg_color #151C17;\n@define-color headerbar_bg_color #151C17;\n@define-color card_bg_color #1E2721;\n@define-color accent_bg_color #8BC99B;\n@define-color accent_fg_color #132017;\n@define-color accent_color #A8D8B6;\n' ;;
+      violeta)  printf '\n@define-color window_bg_color #1B1622;\n@define-color headerbar_bg_color #1B1622;\n@define-color card_bg_color #251F2E;\n@define-color accent_bg_color #B89EE8;\n@define-color accent_fg_color #1C1528;\n@define-color accent_color #CBB8EE;\n' ;;
+      petroleo) printf '\n@define-color window_bg_color #131C1E;\n@define-color headerbar_bg_color #131C1E;\n@define-color card_bg_color #1C2729;\n@define-color accent_bg_color #7AC4CC;\n@define-color accent_fg_color #102022;\n@define-color accent_color #9AD3DA;\n' ;;
+      cacao)    printf '\n@define-color window_bg_color #1D1714;\n@define-color headerbar_bg_color #1D1714;\n@define-color card_bg_color #28201C;\n@define-color accent_bg_color #CFA992;\n@define-color accent_fg_color #221712;\n@define-color accent_color #DCC3B1;\n' ;;
+    esac
+  fi
+}
+
+accent_gnome() {
+  case "$1" in
+    noche)    echo "blue" ;;
+    miel)     echo "yellow" ;;
+    musgo)    echo "green" ;;
+    violeta)  echo "purple" ;;
+    petroleo) echo "teal" ;;
+    cacao)    echo "orange" ;;
+    *)        echo "red" ;;
+  esac
+}
+
+mkdir -p "$GTK4_DIR" "$GTK3_DIR"
+
+if [[ "$MODO" == "oscuro" ]]; then
+  { cat "$DATA_DIR/gtk-4.0/nudito-oscuro.css"; obtener_override_gtk4 oscuro "$COLOR"; } > "$GTK4_DIR/gtk.css"
+  cp "$GTK4_DIR/gtk.css" "$GTK4_DIR/gtk-dark.css"
+  cp "$DATA_DIR/gtk-3.0/nudito-oscuro.css" "$GTK3_DIR/gtk.css"
+
+  gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' || true
+  gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark' || true
+  gsettings set org.gnome.desktop.interface accent-color "$(accent_gnome "$COLOR")" 2>/dev/null || true
+  gsettings set org.gnome.shell.extensions.user-theme name 'Nudito-Dark' 2>/dev/null || true
+  gsettings set org.gnome.TextEditor style-scheme 'nudito-oscuro' 2>/dev/null || true
+
+  if [[ -d "$KITTY_DIR" ]] && [[ -f "$DATA_DIR/terminal/kitty-nudito-oscuro.conf" ]]; then
+    cp "$DATA_DIR/terminal/kitty-nudito-oscuro.conf" "$KITTY_DIR/nudito-theme.conf"
+    kill -SIGUSR1 $(pidof kitty) 2>/dev/null || true
+  fi
+  if [[ -d "$ALACRITTY_DIR" ]] && [[ -f "$DATA_DIR/alacritty/nudito-oscuro.toml" ]]; then
+    cp "$DATA_DIR/alacritty/nudito-oscuro.toml" "$ALACRITTY_DIR/nudito-theme.toml"
+  fi
+  if command -v fish >/dev/null 2>&1; then
+    fish -c 'yes | fish_config theme save "Nudito Oscuro"' >/dev/null 2>&1 || true
+  fi
+
+  echo "✓ Nudito Oscuro activado (acento: $COLOR)."
+else
+  { cat "$DATA_DIR/gtk-4.0/nudito-claro.css"; obtener_override_gtk4 claro "$COLOR"; } > "$GTK4_DIR/gtk.css"
+  cp "$DATA_DIR/gtk-4.0/nudito-oscuro.css" "$GTK4_DIR/gtk-dark.css"
+  cp "$DATA_DIR/gtk-3.0/nudito-claro.css" "$GTK3_DIR/gtk.css"
+
+  gsettings set org.gnome.desktop.interface color-scheme 'default' || true
+  gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita' || true
+  gsettings set org.gnome.desktop.interface accent-color "$(accent_gnome "$COLOR")" 2>/dev/null || true
+  gsettings set org.gnome.shell.extensions.user-theme name 'Nudito-Light' 2>/dev/null || true
+  gsettings set org.gnome.TextEditor style-scheme 'nudito-claro' 2>/dev/null || true
+
+  if [[ -d "$KITTY_DIR" ]] && [[ -f "$DATA_DIR/terminal/kitty-nudito-claro.conf" ]]; then
+    cp "$DATA_DIR/terminal/kitty-nudito-claro.conf" "$KITTY_DIR/nudito-theme.conf"
+    kill -SIGUSR1 $(pidof kitty) 2>/dev/null || true
+  fi
+  if [[ -d "$ALACRITTY_DIR" ]] && [[ -f "$DATA_DIR/alacritty/nudito-claro.toml" ]]; then
+    cp "$DATA_DIR/alacritty/nudito-claro.toml" "$ALACRITTY_DIR/nudito-theme.toml"
+  fi
+  if command -v fish >/dev/null 2>&1; then
+    fish -c 'yes | fish_config theme save "Nudito Claro"' >/dev/null 2>&1 || true
+  fi
+
+  echo "✓ Nudito Claro activado (acento: $COLOR)."
+fi

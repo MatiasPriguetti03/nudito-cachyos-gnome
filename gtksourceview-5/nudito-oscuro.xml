@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style-scheme id="nudito-oscuro" name="Nudito Oscuro" version="1.0">
+  <author>Nudito</author>
+  <description>Papel oscuro cálido, tinta clara e hilo rojo para GNOME Text Editor</description>
+
+  <metadata>
+    <property name="variant">dark</property>
+    <property name="light-variant">nudito-claro</property>
+  </metadata>
+
+  <color name="papel" value="#1B1416"/>
+  <color name="tarjeta" value="#261D20"/>
+  <color name="borde" value="#3A2E31"/>
+  <color name="tinta" value="#F6EDE8"/>
+  <color name="gris" value="#BCAEAA"/>
+  <color name="hilo" value="#E8485C"/>
+  <color name="rojo_claro" value="#FF8A98"/>
+  <color name="rosa" value="#3A1E24"/>
+  <color name="noche" value="#98A8F0"/>
+  <color name="menta" value="#4CC594"/>
+  <color name="miel_suave" value="#3B2F18"/>
+  <color name="violeta" value="#B89EE8"/>
+  <color name="petroleo" value="#7AC4CC"/>
+  <color name="miel" value="#F5B841"/>
+
+  <style name="text" foreground="tinta" background="papel"/>
+  <style name="selection" foreground="tinta" background="rosa"/>
+  <style name="cursor" foreground="hilo"/>
+  <style name="current-line" background="tarjeta"/>
+  <style name="current-line-number" foreground="rojo_claro" background="tarjeta" bold="true"/>
+  <style name="line-numbers" foreground="gris" background="papel"/>
+  <style name="line-numbers-border" background="borde"/>
+  <style name="right-margin" foreground="borde" background="borde"/>
+  <style name="search-match" foreground="tinta" background="miel_suave"/>
+
+  <style name="def:comment" foreground="gris" italic="true"/>
+  <style name="def:string" foreground="menta"/>
+  <style name="def:number" foreground="miel"/>
+  <style name="def:keyword" foreground="hilo" bold="true"/>
+  <style name="def:function" foreground="noche" bold="true"/>
+  <style name="def:type" foreground="petroleo"/>
+  <style name="def:constant" foreground="violeta"/>
+  <style name="def:error" foreground="rojo_claro" underline="error"/>
+</style-scheme>

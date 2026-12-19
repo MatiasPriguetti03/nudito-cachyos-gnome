@@ -1,0 +1,24 @@
+# Nudito Oscuro · Ghostty
+background = 1B1416
+foreground = F6EDE8
+cursor-color = E8485C
+cursor-text = 1B1416
+selection-background = 3A1E24
+selection-foreground = F6EDE8
+
+palette = 0=#261D20
+palette = 1=#E8485C
+palette = 2=#4CC594
+palette = 3=#F5B841
+palette = 4=#98A8F0
+palette = 5=#B89EE8
+palette = 6=#7AC4CC
+palette = 7=#F6EDE8
+palette = 8=#BCAEAA
+palette = 9=#FF8A98
+palette = 10=#8BC99B
+palette = 11=#F7CE76
+palette = 12=#B7C3F5
+palette = 13=#CBB8EE
+palette = 14=#9AD3DA
+palette = 15=#FFFDFA

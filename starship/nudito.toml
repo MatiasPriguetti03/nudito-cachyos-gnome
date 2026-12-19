@@ -1,0 +1,31 @@
+# Nudito · Prompt Starship (calmo, sobrio, sin ruido visual)
+# Un solo acento: el hilo rojo (#CC2336 en claro / #E8485C en oscuro)
+
+format = """
+$directory$git_branch$git_status
+$character"""
+
+add_newline = true
+
+[directory]
+style = "bold #6B5D5D"
+truncation_length = 3
+truncation_symbol = "…/"
+read_only = " (solo lectura)"
+
+[git_branch]
+symbol = "─○─ "
+style = "#2F3B73"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "#0E7C55"
+format = '([\[$all_status$ahead_behind\]]($style) )'
+modified = "·"
+staged = "+"
+untracked = "?"
+
+[character]
+success_symbol = "[──●](bold #CC2336) "
+error_symbol = "[──○](bold #6B5D5D) "
+vimcmd_symbol = "[──●](bold #0E7C55) "

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Nudito · Ahora
+Comment=Una sola cosa por vez, directo en tu escritorio GNOME
+Exec=nudito-ahora
+Icon=nudito
+Terminal=false
+Categories=Utility;Office;
+Keywords=nudito;tareas;tdah;ahora;
+StartupWMClass=uy.nudito.AhoraWidget

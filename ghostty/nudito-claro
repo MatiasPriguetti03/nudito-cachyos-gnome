@@ -1,0 +1,24 @@
+# Nudito Claro · Ghostty
+background = FAF5F0
+foreground = 241A1C
+cursor-color = CC2336
+cursor-text = FAF5F0
+selection-background = FDE7E6
+selection-foreground = 241A1C
+
+palette = 0=#241A1C
+palette = 1=#CC2336
+palette = 2=#0E7C55
+palette = 3=#C98A1B
+palette = 4=#2F3B73
+palette = 5=#6A4C93
+palette = 6=#1E6B73
+palette = 7=#EBE1D9
+palette = 8=#6B5D5D
+palette = 9=#A8182D
+palette = 10=#3F6B4A
+palette = 11=#F5B841
+palette = 12=#44549B
+palette = 13=#8262AE
+palette = 14=#2A8690
+palette = 15=#FFFDFA

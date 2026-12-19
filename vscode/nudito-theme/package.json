@@ -1,0 +1,27 @@
+{
+  "name": "nudito-theme",
+  "displayName": "Nudito Theme",
+  "description": "Tema sobrio y calmo para VS Code / VSCodium / Cursor inspirado en Nudito (Claro y Oscuro).",
+  "version": "1.0.0",
+  "publisher": "nudito",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Nudito Claro",
+        "uiTheme": "vs",
+        "path": "./themes/nudito-claro.json"
+      },
+      {
+        "label": "Nudito Oscuro",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nudito-oscuro.json"
+      }
+    ]
+  }
+}

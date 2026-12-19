@@ -1,0 +1,143 @@
+/* ==========================================================================
+   Nudito · Tema GTK4 / Libadwaita — Modo Claro
+   Tokens fieles a docs/marca.md y apps/web/src/estilos/app.css
+   Sobrio, plano, sin sombras decorativas ni degradados.
+   ========================================================================== */
+
+@define-color accent_bg_color #CC2336;
+@define-color accent_fg_color #FFFDFA;
+@define-color accent_color #A8182D;
+
+@define-color destructive_bg_color #A8182D;
+@define-color destructive_fg_color #FFFDFA;
+@define-color destructive_color #A8182D;
+
+@define-color success_bg_color #0E7C55;
+@define-color success_fg_color #FFFDFA;
+@define-color success_color #0E7C55;
+
+@define-color warning_bg_color #F5B841;
+@define-color warning_fg_color #241A1C;
+@define-color warning_color #8A5600;
+
+@define-color error_bg_color #A8182D;
+@define-color error_fg_color #FFFDFA;
+@define-color error_color #A8182D;
+
+@define-color window_bg_color #FAF5F0;
+@define-color window_fg_color #241A1C;
+
+@define-color view_bg_color #FFFDFA;
+@define-color view_fg_color #241A1C;
+
+@define-color headerbar_bg_color #FAF5F0;
+@define-color headerbar_fg_color #241A1C;
+@define-color headerbar_border_color #EBE1D9;
+@define-color headerbar_backdrop_color #F5EFE8;
+@define-color headerbar_shade_color rgba(36, 26, 28, 0.04);
+
+@define-color card_bg_color #FFFDFA;
+@define-color card_fg_color #241A1C;
+@define-color card_shade_color rgba(36, 26, 28, 0.03);
+
+@define-color dialog_bg_color #FFFDFA;
+@define-color dialog_fg_color #241A1C;
+
+@define-color popover_bg_color #FFFDFA;
+@define-color popover_fg_color #241A1C;
+
+@define-color sidebar_bg_color #F3ECE5;
+@define-color sidebar_fg_color #241A1C;
+@define-color sidebar_backdrop_color #F6F0EA;
+@define-color sidebar_shade_color rgba(36, 26, 28, 0.04);
+
+@define-color secondary_sidebar_bg_color #F7F1EB;
+@define-color secondary_sidebar_fg_color #241A1C;
+
+@define-color shade_color rgba(36, 26, 28, 0.05);
+@define-color scrollbar_outline_color #EBE1D9;
+
+/* ---------- Formas Nudito: bordes suaves, píldoras, sin sombras ---------- */
+
+window.csd {
+  border-radius: 20px;
+  border: 1.5px solid #EBE1D9;
+  box-shadow: none;
+}
+
+headerbar {
+  box-shadow: inset 0 -1px #EBE1D9;
+  font-family: "Mulish", "DM Sans", sans-serif;
+}
+
+headerbar .title {
+  font-family: "Mulish", "DM Sans", sans-serif;
+  font-weight: 800;
+  color: #241A1C;
+}
+
+.boxed-list,
+.card {
+  background-color: #FFFDFA;
+  border: 1.5px solid #EBE1D9;
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+button.suggested-action {
+  background-color: #CC2336;
+  color: #FFFDFA;
+  border-radius: 999px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+button.suggested-action:hover {
+  background-color: #B41E30;
+}
+
+button.pill {
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+entry,
+searchentry {
+  background-color: #FFFDFA;
+  border: 1.5px solid #EBE1D9;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+entry:focus-within,
+searchentry:focus-within {
+  outline: 2px solid #2F3B73;
+  outline-offset: 1px;
+}
+
+switch {
+  border-radius: 999px;
+  background-color: #E6DBD2;
+}
+
+switch:checked {
+  background-color: #CC2336;
+}
+
+.navigation-sidebar row:selected {
+  background-color: #FDE7E6;
+  color: #A8182D;
+  border-radius: 14px;
+  font-weight: 600;
+}
+
+popover > contents {
+  background-color: #FFFDFA;
+  border: 1.5px solid #EBE1D9;
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+.dim-label {
+  color: #6B5D5D;
+}

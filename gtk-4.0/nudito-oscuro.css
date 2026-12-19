@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Nudito · Tema GTK4 / Libadwaita — Modo Oscuro
+   Tokens fieles a docs/marca.md (:root[data-tema='oscuro'])
+   Sobrio, cálido, plano, sin neón ni sombras decorativas.
+   ========================================================================== */
+
+@define-color accent_bg_color #E8485C;
+@define-color accent_fg_color #1B1416;
+@define-color accent_color #FF8A98;
+
+@define-color destructive_bg_color #E8485C;
+@define-color destructive_fg_color #1B1416;
+@define-color destructive_color #FF8A98;
+
+@define-color success_bg_color #4CC594;
+@define-color success_fg_color #0B2A1E;
+@define-color success_color #4CC594;
+
+@define-color warning_bg_color #F5B841;
+@define-color warning_fg_color #241A1C;
+@define-color warning_color #F5B841;
+
+@define-color error_bg_color #E8485C;
+@define-color error_fg_color #1B1416;
+@define-color error_color #FF8A98;
+
+@define-color window_bg_color #1B1416;
+@define-color window_fg_color #F6EDE8;
+
+@define-color view_bg_color #261D20;
+@define-color view_fg_color #F6EDE8;
+
+@define-color headerbar_bg_color #1B1416;
+@define-color headerbar_fg_color #F6EDE8;
+@define-color headerbar_border_color #3A2E31;
+@define-color headerbar_backdrop_color #171113;
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.25);
+
+@define-color card_bg_color #261D20;
+@define-color card_fg_color #F6EDE8;
+@define-color card_shade_color rgba(0, 0, 0, 0.20);
+
+@define-color dialog_bg_color #261D20;
+@define-color dialog_fg_color #F6EDE8;
+
+@define-color popover_bg_color #261D20;
+@define-color popover_fg_color #F6EDE8;
+
+@define-color sidebar_bg_color #21181B;
+@define-color sidebar_fg_color #F6EDE8;
+@define-color sidebar_backdrop_color #1C1417;
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.22);
+
+@define-color secondary_sidebar_bg_color #1F171A;
+@define-color secondary_sidebar_fg_color #F6EDE8;
+
+@define-color shade_color rgba(0, 0, 0, 0.28);
+@define-color scrollbar_outline_color #3A2E31;
+
+/* ---------- Formas Nudito Oscuro ---------- */
+
+window.csd {
+  border-radius: 20px;
+  border: 1.5px solid #3A2E31;
+  box-shadow: none;
+}
+
+headerbar {
+  box-shadow: inset 0 -1px #3A2E31;
+  font-family: "Mulish", "DM Sans", sans-serif;
+}
+
+headerbar .title {
+  font-family: "Mulish", "DM Sans", sans-serif;
+  font-weight: 800;
+  color: #F6EDE8;
+}
+
+.boxed-list,
+.card {
+  background-color: #261D20;
+  border: 1.5px solid #3A2E31;
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+button.suggested-action {
+  background-color: #E8485C;
+  color: #1B1416;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+button.suggested-action:hover {
+  background-color: #F05E70;
+}
+
+button.pill {
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+entry,
+searchentry {
+  background-color: #261D20;
+  border: 1.5px solid #3A2E31;
+  border-radius: 999px;
+  color: #F6EDE8;
+  box-shadow: none;
+}
+
+entry:focus-within,
+searchentry:focus-within {
+  outline: 2px solid #A9B6F5;
+  outline-offset: 1px;
+}
+
+switch {
+  border-radius: 999px;
+  background-color: #3A2E31;
+}
+
+switch:checked {
+  background-color: #E8485C;
+}
+
+.navigation-sidebar row:selected {
+  background-color: #3A1E24;
+  color: #FF8A98;
+  border-radius: 14px;
+  font-weight: 600;
+}
+
+popover > contents {
+  background-color: #261D20;
+  border: 1.5px solid #3A2E31;
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+.dim-label {
+  color: #BCAEAA;
+}

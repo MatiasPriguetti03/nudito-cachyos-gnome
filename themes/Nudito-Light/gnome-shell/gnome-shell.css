@@ -1,0 +1,267 @@
+/* ==========================================================================
+   Nudito-Light · GNOME Shell Theme (GNOME 46–49 / CachyOS)
+   Paleta: Papel #FAF5F0 · Blanco cálido #FFFDFA · Tinta #241A1C
+           Borde #EBE1D9 · Hilo rojo #CC2336 · Rosa suave #FDE7E6
+   ========================================================================== */
+
+stage {
+  font-family: "DM Sans", "Mulish", sans-serif;
+  font-size: 10.5pt;
+  color: #241A1C;
+}
+
+/* ---------- Barra superior flotante estilo píldora Nudito ---------- */
+#panel {
+  background-color: #FFFDFA;
+  color: #241A1C;
+  border: 1.5px solid #EBE1D9;
+  border-radius: 999px;
+  margin: 8px 14px 0px 14px;
+  height: 36px;
+  padding: 0 8px;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+#panel.overview {
+  background-color: #FFFDFA;
+  border-color: #EBE1D9;
+}
+
+#panel .panel-button {
+  color: #241A1C;
+  border-radius: 999px;
+  margin: 3px 2px;
+  padding: 0 10px;
+  -natural-hpadding: 10px;
+  transition-duration: 150ms;
+}
+
+#panel .panel-button:hover,
+#panel .panel-button:active,
+#panel .panel-button:checked {
+  background-color: #FDE7E6;
+  color: #A8182D;
+  box-shadow: none;
+}
+
+#panel .panel-button.clock-display .clock {
+  font-family: "Mulish", "DM Sans", sans-serif;
+  font-weight: 800;
+  color: #241A1C;
+}
+
+/* Indicador de escritorio activo: el hilo rojo */
+#panel .workspace-dot {
+  background-color: #EBE1D9;
+  border-radius: 999px;
+}
+
+#panel .workspace-dot.active {
+  background-color: #CC2336;
+}
+
+/* ---------- Menús emergentes y Quick Settings (Tarjetas Nudito) ---------- */
+.popup-menu-boxpointer {
+  -arrow-border-radius: 24px;
+  -arrow-background-color: #FFFDFA;
+  -arrow-border-width: 1.5px;
+  -arrow-border-color: #EBE1D9;
+  -arrow-base: 0px;
+  -arrow-rise: 0px;
+}
+
+.popup-menu-content,
+.quick-settings {
+  background-color: #FFFDFA;
+  color: #241A1C;
+  border: 1.5px solid #EBE1D9;
+  border-radius: 24px;
+  padding: 14px;
+  box-shadow: none;
+}
+
+.popup-menu-item {
+  border-radius: 14px;
+  color: #241A1C;
+  padding: 8px 12px;
+}
+
+.popup-menu-item:hover,
+.popup-menu-item:active {
+  background-color: #FAF5F0;
+  color: #241A1C;
+}
+
+.popup-separator-menu-item .popup-separator-menu-item-separator {
+  background-color: #EBE1D9;
+  height: 1px;
+}
+
+/* Toggles de Quick Settings: píldoras suaves, activo en Hilo rojo */
+.quick-toggle,
+.quick-menu-toggle .quick-toggle,
+.quick-menu-toggle .quick-toggle-arrow {
+  background-color: #FAF5F0;
+  color: #241A1C;
+  border: 1.5px solid #EBE1D9;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.quick-toggle:hover,
+.quick-menu-toggle .quick-toggle:hover {
+  background-color: #F4ECE4;
+}
+
+.quick-toggle:checked,
+.quick-menu-toggle .quick-toggle:checked,
+.quick-menu-toggle .quick-toggle-arrow:checked {
+  background-color: #CC2336;
+  color: #FFFDFA;
+  border-color: #CC2336;
+}
+
+.quick-slider .slider {
+  -barlevel-height: 6px;
+  -barlevel-background-color: #EBE1D9;
+  -barlevel-active-background-color: #CC2336;
+  -slider-handle-radius: 8px;
+  color: #CC2336;
+}
+
+/* ---------- Calendario / Almanaque de papel ---------- */
+.calendar,
+.datemenu-today-button,
+.message-list {
+  background-color: #FAF5F0;
+  border: 1.5px solid #EBE1D9;
+  border-radius: 20px;
+  color: #241A1C;
+  box-shadow: none;
+}
+
+.calendar-day-base {
+  color: #241A1C;
+  border-radius: 999px;
+}
+
+.calendar-day-base:hover {
+  background-color: #FDE7E6;
+  color: #A8182D;
+}
+
+.calendar-today,
+.calendar-today:selected {
+  background-color: #CC2336;
+  color: #FFFDFA;
+  font-family: "Mulish", sans-serif;
+  font-weight: 800;
+}
+
+.calendar-other-month-day {
+  color: #6B5D5D;
+}
+
+/* ---------- Avisos / Notificaciones (La voz de Nudito) ---------- */
+.notification-banner,
+.message {
+  background-color: #FFFDFA;
+  color: #241A1C;
+  border: 1.5px solid #EBE1D9;
+  border-radius: 24px;
+  box-shadow: none;
+  padding: 12px 16px;
+}
+
+.notification-banner .notification-button {
+  background-color: #FAF5F0;
+  color: #241A1C;
+  border: 1.5px solid #EBE1D9;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.notification-banner .notification-button:hover {
+  background-color: #FDE7E6;
+  color: #A8182D;
+  border-color: #CC2336;
+}
+
+/* ---------- Dock / Dash flotante ---------- */
+#dash .dash-background,
+#dashtodockContainer .dash-background {
+  background-color: #FFFDFA;
+  border: 1.5px solid #EBE1D9;
+  border-radius: 28px;
+  box-shadow: none;
+  padding: 6px 10px;
+}
+
+.dash-item-container .app-well-app-running-dot {
+  background-color: #CC2336;
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+}
+
+.dash-label {
+  background-color: #241A1C;
+  color: #FFFDFA;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+/* ---------- Overview & Búsqueda ---------- */
+#overviewGroup {
+  background-color: #FAF5F0;
+}
+
+.search-entry {
+  background-color: #FFFDFA;
+  color: #241A1C;
+  border: 1.5px solid #EBE1D9;
+  border-radius: 999px;
+  padding: 10px 18px;
+  box-shadow: none;
+}
+
+.search-entry:focus {
+  border: 2px solid #2F3B73;
+  box-shadow: none;
+}
+
+.search-entry StLabel.hint-text {
+  color: #6B5D5D;
+}
+
+/* ---------- OSD (Volumen / Brillo) ---------- */
+.osd-window {
+  background-color: #FFFDFA;
+  color: #241A1C;
+  border: 1.5px solid #EBE1D9;
+  border-radius: 999px;
+  box-shadow: none;
+}
+
+.osd-window .level {
+  -barlevel-background-color: #EBE1D9;
+  -barlevel-active-background-color: #CC2336;
+}
+
+/* ---------- Switcher Alt+Tab ---------- */
+.switcher-list {
+  background-color: #FFFDFA;
+  color: #241A1C;
+  border: 1.5px solid #EBE1D9;
+  border-radius: 26px;
+  box-shadow: none;
+}
+
+.switcher-list .item-box:selected {
+  background-color: #FDE7E6;
+  color: #A8182D;
+  border-radius: 18px;
+}

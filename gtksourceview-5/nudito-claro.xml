@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<style-scheme id="nudito-claro" name="Nudito Claro" version="1.0">
+  <author>Nudito</author>
+  <description>Papel cálido, tinta y un único hilo rojo para GNOME Text Editor</description>
+
+  <metadata>
+    <property name="variant">light</property>
+    <property name="dark-variant">nudito-oscuro</property>
+  </metadata>
+
+  <color name="papel" value="#FAF5F0"/>
+  <color name="blanco" value="#FFFDFA"/>
+  <color name="borde" value="#EBE1D9"/>
+  <color name="tinta" value="#241A1C"/>
+  <color name="gris" value="#6B5D5D"/>
+  <color name="hilo" value="#CC2336"/>
+  <color name="rojo_oscuro" value="#A8182D"/>
+  <color name="rosa" value="#FDE7E6"/>
+  <color name="noche" value="#2F3B73"/>
+  <color name="menta" value="#0E7C55"/>
+  <color name="miel_suave" value="#FDF0D5"/>
+  <color name="violeta" value="#6A4C93"/>
+  <color name="petroleo" value="#1E6B73"/>
+  <color name="cacao" value="#7A5440"/>
+
+  <style name="text" foreground="tinta" background="blanco"/>
+  <style name="selection" foreground="tinta" background="rosa"/>
+  <style name="cursor" foreground="hilo"/>
+  <style name="current-line" background="papel"/>
+  <style name="current-line-number" foreground="rojo_oscuro" background="papel" bold="true"/>
+  <style name="line-numbers" foreground="gris" background="papel"/>
+  <style name="line-numbers-border" background="borde"/>
+  <style name="right-margin" foreground="borde" background="borde"/>
+  <style name="search-match" foreground="tinta" background="miel_suave"/>
+
+  <style name="def:comment" foreground="gris" italic="true"/>
+  <style name="def:string" foreground="menta"/>
+  <style name="def:number" foreground="cacao"/>
+  <style name="def:keyword" foreground="rojo_oscuro" bold="true"/>
+  <style name="def:function" foreground="noche" bold="true"/>
+  <style name="def:type" foreground="petroleo"/>
+  <style name="def:constant" foreground="violeta"/>
+  <style name="def:error" foreground="rojo_oscuro" underline="error"/>
+</style-scheme>
