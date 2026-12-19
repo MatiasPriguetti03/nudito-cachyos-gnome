@@ -23,7 +23,7 @@ stage {
   color: #241A1C;
   border: 2px solid #EBE1D9;
   border-radius: 20px;
-  margin: 4px 12px 10px 12px;
+  margin: 6px 12px 0px 12px;
   height: 28px;
   min-height: 28px;
   padding: 0 6px;
@@ -259,7 +259,10 @@ stage {
   color: #241A1C;
   border: 1px solid #EBE1D9;
   border-left-width: 0;
-  border-radius: 0 99px 99px 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-right-radius: 99px;
+  border-bottom-right-radius: 99px;
   box-shadow: none;
   padding: 0 10px;
 }
@@ -269,10 +272,15 @@ stage {
 }
 
 .quick-menu-toggle .quick-toggle:checked,
-.quick-menu-toggle .quick-toggle-arrow:checked {
+.quick-menu-toggle .quick-toggle-arrow:checked,
+.quick-menu-toggle:checked .quick-toggle,
+.quick-menu-toggle:checked .quick-toggle-arrow,
+.quick-menu-toggle .quick-toggle-arrow:checked:hover,
+.quick-menu-toggle:checked .quick-toggle-arrow:hover {
   background-color: #CC2336;
   color: #FFFDFA;
   border-color: #CC2336;
+  opacity: 1;
 }
 
 .quick-toggle .quick-toggle-title {
