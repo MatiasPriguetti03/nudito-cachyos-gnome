@@ -1,28 +1,29 @@
-# Nudito Oscuro · Tema para Fish Shell (shell por defecto en CachyOS)
+# Nudito Oscuro · Tema para Fish Shell
+# Usa colores ANSI del terminal: siguen la paleta de Nudito y se leen en fondo claro u oscuro.
 # Instalar: cp fish/Nudito\ Oscuro.theme ~/.config/fish/themes/ && fish_config theme save "Nudito Oscuro"
 
-fish_color_normal F6EDE8
-fish_color_command 98A8F0 --bold
-fish_color_keyword E8485C --bold
-fish_color_quote 4CC594
-fish_color_redirection B89EE8
-fish_color_end BCAEAA
-fish_color_error FF8A98
-fish_color_param F6EDE8
-fish_color_comment BCAEAA --italics
-fish_color_selection --background=3A1E24
-fish_color_operator 7AC4CC
-fish_color_escape F5B841
-fish_color_autosuggestion 7D6E70
-fish_color_cwd E8485C --bold
-fish_color_cwd_root FF8A98 --bold
-fish_color_user 4CC594
-fish_color_host 98A8F0
-fish_color_cancel BCAEAA
-fish_color_search_match --background=3B2F18
+fish_color_normal normal
+fish_color_command blue --bold
+fish_color_keyword red --bold
+fish_color_quote green
+fish_color_redirection magenta
+fish_color_end cyan
+fish_color_error red --bold --underline
+fish_color_param normal
+fish_color_comment 8A7C7E --italics
+fish_color_selection --background=brblack
+fish_color_operator cyan
+fish_color_escape yellow
+fish_color_autosuggestion 8A7C7E
+fish_color_cwd red --bold
+fish_color_cwd_root red --bold
+fish_color_user green
+fish_color_host blue
+fish_color_cancel 8A7C7E
+fish_color_search_match --background=brblack
 
-fish_pager_color_progress BCAEAA
-fish_pager_color_prefix E8485C --bold
-fish_pager_color_completion F6EDE8
-fish_pager_color_description BCAEAA
-fish_pager_color_selected_background --background=3A1E24
+fish_pager_color_progress 8A7C7E
+fish_pager_color_prefix red --bold
+fish_pager_color_completion normal
+fish_pager_color_description 8A7C7E
+fish_pager_color_selected_background --background=brblack
