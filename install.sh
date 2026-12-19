@@ -138,6 +138,15 @@ if command -v gsettings >/dev/null 2>&1; then
 
   gnome-extensions enable user-theme@gnome-shell-extensions.gcampax.github.com 2>/dev/null || true
 
+  # Dash to Dock: instalar (Arch/CachyOS) y activar la extensión
+  if ! gnome-extensions list 2>/dev/null | grep -q "dash-to-dock@micxgx.gmail.com"; then
+    if command -v pacman >/dev/null 2>&1; then
+      echo "──● Instalando Dash to Dock..."
+      sudo pacman -S --needed --noconfirm gnome-shell-extension-dash-to-dock || true
+    fi
+  fi
+  gnome-extensions enable dash-to-dock@micxgx.gmail.com 2>/dev/null || true
+
   # Preset calmo de GNOME y Dash to Dock si dconf está disponible
   if command -v dconf >/dev/null 2>&1; then
     dconf load / < "$SCRIPT_DIR/dconf/gnome-tdah-calmo.ini" || true

@@ -187,13 +187,13 @@ stage {
   background-color: #261D20;
   color: #F6EDE8;
   border: 1px solid #3A2E31;
-  border-radius: 22px;
+  border-radius: 18px;
   box-shadow: none;
 }
 
 /* ---------- Menús emergentes y Quick Settings (Tarjetas Nudito) ---------- */
 .popup-menu-boxpointer {
-  -arrow-border-radius: 22px;
+  -arrow-border-radius: 18px;
   -arrow-background-color: #261D20;
   -arrow-border-width: 1px;
   -arrow-border-color: #3A2E31;
@@ -362,9 +362,9 @@ stage {
 #dashtodockContainer .dash-background {
   background-color: #261D20;
   border: 2px solid #3A2E31;
-  border-radius: 22px;
+  border-radius: 18px;
   box-shadow: none;
-  padding: 3px 6px;
+  padding: 2px 4px;
 }
 
 .dash-item-container .app-well-app-running-dot {
