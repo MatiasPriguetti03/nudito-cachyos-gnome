@@ -62,6 +62,15 @@ done
 ln -sf user-trash.svg "$DATA_DIR/icons/Nudito/scalable/places/user-trash-full.svg"
 gtk-update-icon-cache -f -t "$DATA_DIR/icons/Nudito" 2>/dev/null || true
 
+# 4b. Cursor Nudito «Hilo» (se genera desde SVG con rsvg-convert)
+if command -v rsvg-convert >/dev/null 2>&1 && python3 -c "import PIL" 2>/dev/null; then
+  echo "──● Generando el cursor Nudito..."
+  python3 "$SCRIPT_DIR/cursors/build.py" "$DATA_DIR/icons/Nudito-Cursor" || true
+else
+  echo "⚠ Para el cursor Nudito hacen falta librsvg y python-pillow:"
+  echo "  sudo pacman -S --needed librsvg python-pillow"
+fi
+
 # 5. Fuentes de marca: Mulish y DM Sans (descarga directa si hay red)
 if command -v curl >/dev/null 2>&1; then
   echo "──● Descargando tipografías Mulish y DM Sans (Google Fonts)..."
@@ -132,6 +141,9 @@ if command -v gsettings >/dev/null 2>&1; then
   gsettings set org.gnome.desktop.screensaver picture-uri "file://$WALL_DIR/nudito-lockscreen.jpg" || true
 
   gsettings set org.gnome.desktop.interface icon-theme 'Nudito' || true
+  if [[ -f "$DATA_DIR/icons/Nudito-Cursor/index.theme" ]]; then
+    gsettings set org.gnome.desktop.interface cursor-theme 'Nudito-Cursor' || true
+  fi
   gsettings set org.gnome.desktop.interface font-name 'DM Sans 11' || true
   gsettings set org.gnome.desktop.interface document-font-name 'DM Sans 11' || true
   gsettings set org.gnome.wm.preferences titlebar-font 'Mulish Bold 11' || true

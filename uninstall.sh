@@ -19,7 +19,7 @@ rm -rf "$HOME/.themes/Nudito-Light" "$HOME/.themes/Nudito-Dark" \
 if command -v dconf >/dev/null 2>&1; then
   dconf reset /org/gnome/shell/extensions/user-theme/name 2>/dev/null || true
 fi
-rm -rf "$DATA_DIR/icons/Nudito"
+rm -rf "$DATA_DIR/icons/Nudito" "$DATA_DIR/icons/Nudito-Cursor"
 rm -rf "$DATA_DIR/backgrounds/nudito"
 rm -f "$DATA_DIR/gnome-background-properties/nudito.xml"
 rm -rf "$DATA_DIR/nudito-gnome"
@@ -32,6 +32,7 @@ if command -v gsettings >/dev/null 2>&1; then
   gsettings reset org.gnome.desktop.interface color-scheme || true
   gsettings reset org.gnome.desktop.interface gtk-theme || true
   gsettings reset org.gnome.desktop.interface icon-theme || true
+  gsettings reset org.gnome.desktop.interface cursor-theme || true
   gsettings reset org.gnome.desktop.interface accent-color 2>/dev/null || true
   gsettings reset org.gnome.desktop.interface font-name || true
   gsettings reset org.gnome.desktop.interface document-font-name || true

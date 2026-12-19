@@ -78,31 +78,45 @@ stage {
   background-color: #CC2336;
 }
 
-/* ---------- Pantalla de bloqueo (Lock Screen · Nudito Claro) ---------- */
-#lockDialogGroup,
-.unlock-dialog {
+/* ---------- Pantalla de bloqueo (Lock Screen · Nudito Claro) ----------
+   GNOME 51 dibuja de fondo el wallpaper del escritorio desenfocado y
+   oscurecido (fijo en el código de GNOME). Encima, el reloj y la contraseña
+   van como tarjetas Nudito: superficie plana, borde fino, sin sombras y un
+   solo hilo rojo bajo la hora. */
+#lockDialogGroup {
   background-color: #FAF5F0;
   background-image: url("lockscreen.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  color: #241A1C;
 }
 
+.screen-shield-background {
+  box-shadow: none;
+}
+
+/* Reloj: una tarjeta almanaque, la hora es la protagonista */
 .unlock-dialog-clock {
+  background-color: #FFFDFA;
   color: #241A1C;
-  spacing: 8px;
+  border: 2px solid #EBE1D9;
+  border-radius: 28px;
+  padding: 28px 48px 24px 48px;
+  spacing: 10px;
 }
 
-.unlock-dialog-clock-time {
+.unlock-dialog-clock .unlock-dialog-clock-time {
   font-family: "Mulish", "DM Sans", sans-serif;
-  font-weight: 800;
-  font-size: 72pt;
+  font-weight: 900;
+  font-size: 76pt;
+  letter-spacing: -2px;
   color: #241A1C;
   text-shadow: none;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #CC2336;
 }
 
-.unlock-dialog-clock-date {
+.unlock-dialog-clock .unlock-dialog-clock-date {
   font-family: "DM Sans", sans-serif;
   font-weight: 600;
   font-size: 15pt;
@@ -110,63 +124,121 @@ stage {
   text-shadow: none;
 }
 
-.unlock-dialog-clock-hint {
+.unlock-dialog-clock .unlock-dialog-clock-hint {
   font-family: "DM Sans", sans-serif;
   font-size: 10.5pt;
   font-weight: 600;
   color: #6B5D5D;
-  background-color: #FFFDFA;
+  background-color: #FAF5F0;
   border: 1px solid #EBE1D9;
   border-radius: 99px;
   padding: 6px 18px;
-  margin-top: 24px;
+  margin-top: 8px;
   text-shadow: none;
+}
+
+/* Contraseña: misma tarjeta, una sola acción */
+.unlock-dialog .login-dialog-prompt-layout {
+  background-color: #FFFDFA;
+  color: #241A1C;
+  border: 2px solid #EBE1D9;
+  border-radius: 28px;
+  padding: 32px 36px 24px 36px;
+  spacing: 12px;
 }
 
 .unlock-dialog .user-icon,
 .login-dialog-user-list-item .user-icon {
   border: 2px solid #CC2336;
-  background-color: #FFFDFA;
+  background-color: #FAF5F0;
   color: #241A1C;
   box-shadow: none;
 }
 
+.unlock-dialog .user-icon StIcon {
+  color: #6B5D5D;
+}
+
 .login-dialog-username,
-.user-widget-label {
+.user-widget-label,
+.unlock-dialog .user-widget.vertical .user-widget-label,
+.unlock-dialog .user-widget.horizontal .user-widget-label {
   font-family: "Mulish", "DM Sans", sans-serif;
   font-weight: 800;
+  font-size: 18pt;
   color: #241A1C;
   text-shadow: none;
 }
 
-.login-dialog-prompt-label {
+.login-dialog-prompt-label,
+.unlock-dialog .login-dialog-message,
+.unlock-dialog .login-dialog-message-hint {
   color: #6B5D5D;
+  font-weight: 600;
+  text-shadow: none;
+}
+
+/* Contraseña incorrecta o Bloq Mayús: se avisa en Tinta, nunca en rojo */
+.unlock-dialog .login-dialog-message-warning,
+.unlock-dialog .caps-lock-warning-label {
+  color: #241A1C;
   font-weight: 600;
 }
 
 .login-dialog-prompt-entry,
+.unlock-dialog .login-dialog-prompt-entry,
 .unlock-dialog StEntry {
-  background-color: #FFFDFA;
+  background-color: #FAF5F0;
   color: #241A1C;
   caret-color: #CC2336;
+  selection-background-color: #FDE7E6;
+  selected-color: #A8182D;
   border: 2px solid #EBE1D9;
   border-radius: 99px;
   padding: 10px 18px;
   box-shadow: none;
 }
 
+.login-dialog-prompt-entry:hover,
+.unlock-dialog .login-dialog-prompt-entry:hover {
+  border-color: #6B5D5D;
+}
+
 .login-dialog-prompt-entry:focus,
+.unlock-dialog .login-dialog-prompt-entry:focus,
 .unlock-dialog StEntry:focus {
   border: 2px solid #CC2336;
   box-shadow: none;
 }
 
 .login-dialog-prompt-entry StLabel.hint-text,
+.unlock-dialog .login-dialog-prompt-entry StLabel.hint-text,
 .unlock-dialog StEntry StLabel.hint-text {
   color: #6B5D5D;
 }
 
+/* Botón «siguiente»: la única acción principal, en rojo */
+.unlock-dialog .login-dialog-button.next-button,
+.unlock-dialog .login-button {
+  background-color: #CC2336;
+  color: #FFFDFA;
+  border: none;
+  border-radius: 99px;
+  box-shadow: none;
+}
+
+.unlock-dialog .login-dialog-button.next-button:hover,
+.unlock-dialog .login-dialog-button.next-button:focus,
+.unlock-dialog .login-button:hover,
+.unlock-dialog .login-button:focus {
+  background-color: #A8182D;
+}
+
 .unlock-dialog .button,
+.unlock-dialog .login-dialog-button.cancel-button,
+.unlock-dialog .login-dialog-button.switch-user-button,
+.unlock-dialog .login-dialog-button.login-dialog-auth-menu-button,
+.unlock-dialog .login-dialog-button.a11y-button,
 .login-dialog-button,
 .cancel-button,
 .switch-user-button,
@@ -179,6 +251,10 @@ stage {
 }
 
 .unlock-dialog .button:hover,
+.unlock-dialog .button:focus,
+.unlock-dialog .login-dialog-button.cancel-button:hover,
+.unlock-dialog .login-dialog-button.switch-user-button:hover,
+.unlock-dialog .login-dialog-button.switch-user-button:focus,
 .login-dialog-button:hover,
 .cancel-button:hover,
 .switch-user-button:hover {
@@ -187,13 +263,40 @@ stage {
   border-color: #CC2336;
 }
 
-.unlock-dialog-notifications-container .notification,
-.unlock-dialog-notifications-container .notification-source-title {
+.unlock-dialog .login-dialog-button.switch-user-button {
+  padding: 8px 18px;
+  font-weight: 600;
+}
+
+/* Avisos en la pantalla de bloqueo: tarjetitas tranquilas */
+.unlock-dialog-notifications-container {
+  spacing: 8px;
+}
+
+.unlock-dialog-notifications-container .unlock-dialog-notification-source,
+.unlock-dialog-notifications-container .notification {
   background-color: #FFFDFA;
   color: #241A1C;
   border: 1px solid #EBE1D9;
   border-radius: 18px;
+  padding: 10px 14px;
   box-shadow: none;
+}
+
+.unlock-dialog-notification-label {
+  color: #241A1C;
+  font-weight: 600;
+}
+
+.unlock-dialog-notification-count-text {
+  background-color: #FDE7E6;
+  color: #A8182D;
+  border-radius: 99px;
+  font-weight: 700;
+}
+
+.unlock-dialog-notification-icon {
+  color: #241A1C;
 }
 
 /* ---------- Menús emergentes y Quick Settings (Tarjetas Nudito) ---------- */

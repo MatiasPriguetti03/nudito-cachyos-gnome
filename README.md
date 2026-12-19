@@ -14,6 +14,9 @@ Temática integral para **GNOME (46–49 / Libadwaita)** en **CachyOS**, inspira
 ### Modo Oscuro (`#1B1416` · Hilo `#E8485C`)
 ![Escritorio CachyOS GNOME — Nudito Oscuro](previews/desktop-oscuro.jpg)
 
+### Cursor «Hilo»
+![Cursor Nudito sobre Claro y Oscuro](previews/cursores.png)
+
 ### Wallpapers generados con Google IA
 | Claro | Oscuro (automático) | Pantalla de bloqueo / GDM |
 | :---: | :---: | :---: |
@@ -27,8 +30,9 @@ Temática integral para **GNOME (46–49 / Libadwaita)** en **CachyOS**, inspira
 | :--- | :--- | :--- |
 | **Wallpapers + XML dinámico** | `wallpapers/` | Claro, Oscuro coincidente (cambia solo con GNOME) y Pantalla de bloqueo de dos carretes |
 | **GTK4 / Libadwaita + GTK3** | `gtk-4.0/`, `gtk-3.0/` | Ventanas planas, bordes de `1.5px`, botones píldora y todos los tokens de Nudito |
-| **GNOME Shell** | `themes/Nudito-Light/`, `themes/Nudito-Dark/` | Barra superior flotante en píldora, Quick Settings, notificaciones «La voz de Nudito», calendario almanaque y dock flotante |
+| **GNOME Shell** | `themes/Nudito-Light/`, `themes/Nudito-Dark/` | Barra superior flotante en píldora, Quick Settings, notificaciones «La voz de Nudito», calendario almanaque, dock flotante y pantalla de bloqueo con reloj y contraseña en tarjetas (el hilo rojo bajo la hora) |
 | **Íconos SVG** | `icons/Nudito/` | Carpetas en papel cálido atadas con hilo rojo, logo oficial (claro y oscuro invertido) e ícono simbólico de 2 px (hereda `Papirus` y `Adwaita`) |
+| **Cursor «Hilo»** | `cursors/build.py` | Cursor plano en Tinta con borde Papel y el hilo rojo como detalle: la puntita que cuelga, el nudito atado en el dedo y el hilo que da la vuelta mientras espera. Se genera desde SVG al instalar (necesita `librsvg` y `python-pillow`) |
 | **Widget nativo GTK4** | `widget/nudito-ahora.py` | **Nudito · Ahora**: una sola tarea por vez, `Hecho` / `Más tarde` / `No puedo hoy`, `Deshacer` y `+ Atar` en un paso |
 | **Colores de persona** | `bin/nudito-tema` | Soporte para los 6 acentos de Nudito: `hilo`, `noche`, `miel`, `musgo`, `violeta`, `petroleo` y `cacao` |
 | **Shell y Terminales** | `fish/`, `terminal/`, `alacritty/`, `ghostty/`, `fastfetch/`, `starship/` | Temas Claro y Oscuro para **Fish** (defecto en CachyOS), **Ptyxis**, **Kitty**, **Alacritty**, **Ghostty**, **Fastfetch** con logo ASCII y **Starship** |
@@ -45,7 +49,7 @@ git clone https://github.com/MatiasPriguetti03/nudito-cachyos-gnome.git
 cd nudito-cachyos-gnome
 
 # Dependencias recomendadas en CachyOS / Arch
-sudo pacman -S --needed gnome-shell-extensions papirus-icon-theme fastfetch python-gobject libadwaita
+sudo pacman -S --needed gnome-shell-extensions papirus-icon-theme fastfetch python-gobject libadwaita librsvg python-pillow
 
 # Instalar en modo claro (o cambiá "claro" por "oscuro")
 ./install.sh claro
