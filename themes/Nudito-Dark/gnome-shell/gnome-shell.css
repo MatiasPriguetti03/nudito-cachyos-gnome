@@ -32,6 +32,11 @@ stage {
   font-weight: 600;
 }
 
+/* Hilo rojo fino en el borde inferior de la barra */
+#panel {
+  box-shadow: inset 0 -1px 0 0 #E8485C;
+}
+
 #panel .panel-button,
 #panel.solid .panel-button,
 #panel.lock-screen .panel-button,
