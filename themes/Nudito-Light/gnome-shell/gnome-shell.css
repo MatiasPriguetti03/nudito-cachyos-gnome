@@ -32,6 +32,14 @@ stage {
   font-weight: 600;
 }
 
+/* Hilo rojo decorativo que recorre la barra, con un nudito bajo el reloj */
+#panel {
+  background-image: url("hilo-topbar.svg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
 #panel .panel-button,
 #panel.solid .panel-button,
 #panel.lock-screen .panel-button,
