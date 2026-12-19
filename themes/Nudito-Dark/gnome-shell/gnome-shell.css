@@ -247,40 +247,51 @@ stage {
   border-color: #E8485C;
 }
 
-/* Toggle con submenú: botón principal + flecha unidos en una sola píldora */
-.quick-menu-toggle .quick-toggle {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
+/* Toggle con submenú: contenedor transparente, botón principal + flecha en una sola píldora */
+.quick-toggle-has-menu {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 99px;
+}
+
+.quick-toggle-has-menu .quick-toggle {
+  border-radius: 99px 0 0 99px;
   border-right-width: 0;
 }
 
-.quick-menu-toggle .quick-toggle-arrow {
+.quick-toggle-has-menu .quick-toggle-menu-button {
   background-color: #32262A;
   color: #F6EDE8;
   border: 1px solid #3A2E31;
   border-left-width: 0;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-  border-top-right-radius: 99px;
-  border-bottom-right-radius: 99px;
+  border-radius: 0 99px 99px 0;
   box-shadow: none;
-  padding: 0 10px;
+  padding: 0 14px;
 }
 
-.quick-menu-toggle .quick-toggle-arrow:hover {
+.quick-toggle-has-menu .quick-toggle-menu-button:hover,
+.quick-toggle-has-menu .quick-toggle-menu-button:focus {
   background-color: #3A2E31;
 }
 
-.quick-menu-toggle .quick-toggle:checked,
-.quick-menu-toggle .quick-toggle-arrow:checked,
-.quick-menu-toggle:checked .quick-toggle,
-.quick-menu-toggle:checked .quick-toggle-arrow,
-.quick-menu-toggle .quick-toggle-arrow:checked:hover,
-.quick-menu-toggle:checked .quick-toggle-arrow:hover {
+.quick-toggle-has-menu .quick-toggle-separator {
+  width: 1px;
+  background-color: #3A2E31;
+}
+
+.quick-toggle-has-menu:checked .quick-toggle,
+.quick-toggle-has-menu:checked .quick-toggle-menu-button,
+.quick-toggle-has-menu .quick-toggle:checked,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked,
+.quick-toggle-has-menu:checked .quick-toggle-menu-button:hover {
   background-color: #E8485C;
   color: #1B1416;
   border-color: #E8485C;
-  opacity: 1;
+}
+
+.quick-toggle-has-menu:checked .quick-toggle-separator {
+  background-color: #1B1416;
 }
 
 .quick-toggle .quick-toggle-title {
@@ -362,9 +373,9 @@ stage {
 #dashtodockContainer .dash-background {
   background-color: #261D20;
   border: 2px solid #3A2E31;
-  border-radius: 18px;
+  border-radius: 22px;
   box-shadow: none;
-  padding: 2px 4px;
+  padding: 6px 8px;
 }
 
 .dash-item-container .app-well-app-running-dot {
