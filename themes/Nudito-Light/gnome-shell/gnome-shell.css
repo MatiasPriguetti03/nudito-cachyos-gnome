@@ -23,9 +23,11 @@ stage {
   color: #241A1C;
   border: 2px solid #EBE1D9;
   border-radius: 20px;
-  margin: 6px 12px 0px 12px;
-  height: 36px;
-  padding: 0 8px;
+  margin: 4px 12px 10px 12px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 6px;
+  font-size: 9.5pt;
   box-shadow: none;
   font-weight: 600;
 }
@@ -35,10 +37,10 @@ stage {
 #panel.lock-screen .panel-button,
 #panel.unlock-screen .panel-button {
   color: #241A1C;
-  border-radius: 16px;
-  margin: 2px;
-  padding: 0 10px;
-  -natural-hpadding: 10px;
+  border-radius: 12px;
+  margin: 1px;
+  padding: 0 8px;
+  -natural-hpadding: 8px;
   transition-duration: 150ms;
 }
 
@@ -226,27 +228,59 @@ stage {
   height: 1px;
 }
 
-.quick-toggle,
-.quick-menu-toggle .quick-toggle,
-.quick-menu-toggle .quick-toggle-arrow {
+.quick-toggle {
   background-color: #FAF5F0;
   color: #241A1C;
   border: 1px solid #EBE1D9;
   border-radius: 99px;
   box-shadow: none;
+  min-height: 40px;
 }
 
-.quick-toggle:hover,
-.quick-menu-toggle .quick-toggle:hover {
+.quick-toggle:hover {
   background-color: #F4ECE4;
 }
 
-.quick-toggle:checked,
+.quick-toggle:checked {
+  background-color: #CC2336;
+  color: #FFFDFA;
+  border-color: #CC2336;
+}
+
+/* Toggle con submenú: botón principal + flecha unidos en una sola píldora */
+.quick-menu-toggle .quick-toggle {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right-width: 0;
+}
+
+.quick-menu-toggle .quick-toggle-arrow {
+  background-color: #F4ECE4;
+  color: #241A1C;
+  border: 1px solid #EBE1D9;
+  border-left-width: 0;
+  border-radius: 0 99px 99px 0;
+  box-shadow: none;
+  padding: 0 10px;
+}
+
+.quick-menu-toggle .quick-toggle-arrow:hover {
+  background-color: #EBE1D9;
+}
+
 .quick-menu-toggle .quick-toggle:checked,
 .quick-menu-toggle .quick-toggle-arrow:checked {
   background-color: #CC2336;
   color: #FFFDFA;
   border-color: #CC2336;
+}
+
+.quick-toggle .quick-toggle-title {
+  font-weight: 700;
+}
+
+.quick-toggle .quick-toggle-subtitle {
+  font-size: 8.5pt;
 }
 
 .quick-slider .slider {
@@ -320,15 +354,15 @@ stage {
 #dashtodockContainer .dash-background {
   background-color: #FFFDFA;
   border: 2px solid #EBE1D9;
-  border-radius: 28px;
+  border-radius: 22px;
   box-shadow: none;
-  padding: 6px 10px;
+  padding: 3px 6px;
 }
 
 .dash-item-container .app-well-app-running-dot {
   background-color: #CC2336;
-  width: 14px;
-  height: 3px;
+  width: 10px;
+  height: 2px;
   border-radius: 99px;
 }
 
