@@ -1,0 +1,9 @@
+{
+  "uuid": "nudito-bloqueo@nudito",
+  "name": "Nudito Bloqueo",
+  "description": "Mantiene el tema Nudito en la pantalla de bloqueo. GNOME apaga User Themes al bloquear; esta extensión vuelve a cargar el mismo tema mientras la sesión está bloqueada.",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
+  "session-modes": ["user", "unlock-dialog"],
+  "url": "https://github.com/MatiasPriguetti03/nudito-cachyos-gnome",
+  "version": 1
+}

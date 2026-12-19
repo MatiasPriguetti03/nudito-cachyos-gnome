@@ -30,7 +30,7 @@ Temática integral para **GNOME (46–49 / Libadwaita)** en **CachyOS**, inspira
 | :--- | :--- | :--- |
 | **Wallpapers + XML dinámico** | `wallpapers/` | Claro, Oscuro coincidente (cambia solo con GNOME) y Pantalla de bloqueo de dos carretes |
 | **GTK4 / Libadwaita + GTK3** | `gtk-4.0/`, `gtk-3.0/` | Ventanas planas, bordes de `1.5px`, botones píldora y todos los tokens de Nudito |
-| **GNOME Shell** | `themes/Nudito-Light/`, `themes/Nudito-Dark/` | Barra superior flotante en píldora, Quick Settings, notificaciones «La voz de Nudito», calendario almanaque, dock flotante y pantalla de bloqueo con reloj y contraseña en tarjetas (el hilo rojo bajo la hora) |
+| **GNOME Shell** | `themes/Nudito-Light/`, `themes/Nudito-Dark/` | Barra superior flotante en píldora, Quick Settings, notificaciones «La voz de Nudito», calendario almanaque, dock flotante y pantalla de bloqueo con reloj y contraseña en tarjetas (el hilo rojo bajo la hora). La extensión `gnome-shell/nudito-bloqueo@nudito` mantiene el tema al bloquear, porque GNOME apaga User Themes en ese momento |
 | **Íconos SVG** | `icons/Nudito/` | Carpetas en papel cálido atadas con hilo rojo, logo oficial (claro y oscuro invertido) e ícono simbólico de 2 px (hereda `Papirus` y `Adwaita`) |
 | **Cursor «Hilo»** | `cursors/build.py` | Cursor plano en Tinta con borde Papel y el hilo rojo como detalle: la puntita que cuelga, el nudito atado en el dedo y el hilo que da la vuelta mientras espera. Se genera desde SVG al instalar (necesita `librsvg` y `python-pillow`) |
 | **Widget nativo GTK4** | `widget/nudito-ahora.py` | **Nudito · Ahora**: una sola tarea por vez, `Hecho` / `Más tarde` / `No puedo hoy`, `Deshacer` y `+ Atar` en un paso |

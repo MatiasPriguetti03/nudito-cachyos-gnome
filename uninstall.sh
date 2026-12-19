@@ -19,6 +19,8 @@ rm -rf "$HOME/.themes/Nudito-Light" "$HOME/.themes/Nudito-Dark" \
 if command -v dconf >/dev/null 2>&1; then
   dconf reset /org/gnome/shell/extensions/user-theme/name 2>/dev/null || true
 fi
+gnome-extensions disable nudito-bloqueo@nudito 2>/dev/null || true
+rm -rf "$DATA_DIR/gnome-shell/extensions/nudito-bloqueo@nudito"
 rm -rf "$DATA_DIR/icons/Nudito" "$DATA_DIR/icons/Nudito-Cursor"
 rm -rf "$DATA_DIR/backgrounds/nudito"
 rm -f "$DATA_DIR/gnome-background-properties/nudito.xml"

@@ -150,6 +150,27 @@ if command -v gsettings >/dev/null 2>&1; then
 
   gnome-extensions enable user-theme@gnome-shell-extensions.gcampax.github.com 2>/dev/null || true
 
+  # Nudito Bloqueo: GNOME apaga User Themes al bloquear; esta extensión
+  # mantiene el tema Nudito en la pantalla de bloqueo.
+  EXT_UUID="nudito-bloqueo@nudito"
+  EXT_DEST="$DATA_DIR/gnome-shell/extensions/$EXT_UUID"
+  rm -rf "$EXT_DEST"
+  mkdir -p "$(dirname "$EXT_DEST")"
+  cp -r "$SCRIPT_DIR/gnome-shell/$EXT_UUID" "$EXT_DEST"
+  if ! gnome-extensions enable "$EXT_UUID" 2>/dev/null; then
+    # En Wayland GNOME detecta extensiones nuevas recién al volver a iniciar
+    # sesión: la dejamos anotada como activa para ese momento.
+    ACTIVAS="$(gsettings get org.gnome.shell enabled-extensions)"
+    if [[ "$ACTIVAS" != *"$EXT_UUID"* ]]; then
+      if [[ "$ACTIVAS" == "@as []" || "$ACTIVAS" == "[]" ]]; then
+        gsettings set org.gnome.shell enabled-extensions "['$EXT_UUID']" || true
+      else
+        gsettings set org.gnome.shell enabled-extensions "${ACTIVAS%]}, '$EXT_UUID']" || true
+      fi
+    fi
+    echo "  (La pantalla de bloqueo con tema Nudito se activa al volver a iniciar sesión)"
+  fi
+
   # Dash to Dock: instalar (Arch/CachyOS) y activar la extensión
   if ! gnome-extensions list 2>/dev/null | grep -q "dash-to-dock@micxgx.gmail.com"; then
     if command -v pacman >/dev/null 2>&1; then
