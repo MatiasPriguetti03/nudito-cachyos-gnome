@@ -20,14 +20,16 @@ stage {
 #panel.unlock-screen,
 #panel.login-screen {
   background-color: #FFFDFA;
+  /* grano de papel, el mismo de las tarjetas de bloqueo */
+  background-image: url("papel.png");
+  background-repeat: repeat;
   color: #241A1C;
   border: 2px solid #EBE1D9;
   border-radius: 20px;
   margin: 6px 12px 0px 12px;
   height: 28px;
   min-height: 28px;
-  /* franja libre abajo: ningún botón tapa el hilo */
-  padding: 0 6px 2px 6px;
+  padding: 0 6px;
   font-size: 9.5pt;
   /* Hilo rojo fino en el borde inferior, en todas las variantes */
   box-shadow: inset 0 -1px 0 0 #CC2336;
@@ -40,7 +42,9 @@ stage {
 #panel.unlock-screen .panel-button {
   color: #241A1C;
   border-radius: 12px;
-  margin: 1px;
+  /* GNOME estira los botones a toda la altura de la barra (borde incluido):
+     el margen deja el fondo del hover por arriba del hilo rojo */
+  margin: 4px 2px;
   padding: 0 8px;
   -natural-hpadding: 8px;
   transition-duration: 150ms;
@@ -92,31 +96,40 @@ stage {
   box-shadow: none;
 }
 
-/* Reloj: una tarjeta almanaque, la hora es la protagonista */
+/* «Etiqueta atada»: el reloj y la contraseña son etiquetas de papel que
+   cuelgan del hilo rojo por un ojal. El fondo (grano de papel, ojal, hilo)
+   lo dibuja themes/tarjetas-bloqueo.py a medida: si cambiás width, height
+   o padding acá, regenerá las imágenes con esas medidas.
+   Medida total = width/height + padding + 2 px de borde por lado. */
+
+/* Reloj: 428 × 300 */
 .unlock-dialog-clock {
+  width: 344px;
+  height: 210px;
   background-color: #FFFDFA;
+  background-image: url("tarjeta-reloj.png");
+  background-size: 428px 300px;
+  background-repeat: no-repeat;
   color: #241A1C;
   border: 2px solid #EBE1D9;
   border-radius: 28px;
-  padding: 28px 48px 24px 48px;
-  spacing: 10px;
+  padding: 58px 40px 28px 40px;
+  spacing: 6px;
 }
 
 .unlock-dialog-clock .unlock-dialog-clock-time {
   font-family: "Mulish", "DM Sans", sans-serif;
   font-weight: 900;
-  font-size: 76pt;
-  letter-spacing: -2px;
+  font-size: 78pt;
+  letter-spacing: -3px;
   color: #241A1C;
   text-shadow: none;
-  padding-bottom: 6px;
-  border-bottom: 2px solid #CC2336;
 }
 
 .unlock-dialog-clock .unlock-dialog-clock-date {
   font-family: "DM Sans", sans-serif;
   font-weight: 600;
-  font-size: 15pt;
+  font-size: 13pt;
   color: #6B5D5D;
   text-shadow: none;
 }
@@ -130,23 +143,43 @@ stage {
   border: 1px solid #EBE1D9;
   border-radius: 99px;
   padding: 6px 18px;
-  margin-top: 8px;
+  margin-top: 12px;
   text-shadow: none;
 }
 
-/* Contraseña: misma tarjeta, una sola acción */
+/* Contraseña: 428 × 416; la frase «Se acuerda por los dos» va en el fondo.
+   El alto deja lugar para un aviso de dos líneas debajo del campo. */
 .unlock-dialog .login-dialog-prompt-layout {
+  width: 320px;
+  height: 296px;
+  max-height: 296px;
   background-color: #FFFDFA;
+  background-image: url("tarjeta-clave.png");
+  background-size: 428px 416px;
+  background-repeat: no-repeat;
   color: #241A1C;
   border: 2px solid #EBE1D9;
   border-radius: 28px;
-  padding: 32px 36px 24px 36px;
+  padding: 62px 52px 54px 52px;
+  spacing: 0;
+}
+
+.unlock-dialog .user-widget.vertical {
   spacing: 12px;
 }
 
+.unlock-dialog .user-widget.vertical .user-icon {
+  icon-size: 104px;
+}
+
+.unlock-dialog .user-widget.vertical .user-icon StIcon {
+  padding: 22px;
+}
+
 .unlock-dialog .user-icon,
+.unlock-dialog .user-widget .user-icon,
 .login-dialog-user-list-item .user-icon {
-  border: 2px solid #CC2336;
+  border: 3px solid #EBE1D9;
   background-color: #FAF5F0;
   color: #241A1C;
   box-shadow: none;
@@ -161,10 +194,15 @@ stage {
 .unlock-dialog .user-widget.vertical .user-widget-label,
 .unlock-dialog .user-widget.horizontal .user-widget-label {
   font-family: "Mulish", "DM Sans", sans-serif;
-  font-weight: 800;
-  font-size: 18pt;
+  font-weight: 900;
+  font-size: 19pt;
+  letter-spacing: -0.3px;
   color: #241A1C;
   text-shadow: none;
+}
+
+.unlock-dialog .user-widget.vertical .user-widget-label {
+  margin-bottom: 0;
 }
 
 .login-dialog-prompt-label,
@@ -173,6 +211,21 @@ stage {
   color: #6B5D5D;
   font-weight: 600;
   text-shadow: none;
+}
+
+/* Sin aire muerto abajo: el mensaje solo ocupa lugar cuando hay algo que decir */
+.unlock-dialog .login-dialog-message {
+  margin-top: 6px;
+  min-height: 2.8em;
+  font-size: 10pt;
+}
+
+.unlock-dialog .login-dialog-input-well {
+  margin: 14px 0 0 0;
+}
+
+.unlock-dialog .login-dialog-prompt-entry-area {
+  margin: 6px 0;
 }
 
 /* Contraseña incorrecta o Bloq Mayús: se avisa en Tinta, nunca en rojo */
@@ -196,6 +249,24 @@ stage {
   box-shadow: none;
 }
 
+/* GNOME no muestra el botón «seguir» al desbloquear: sin lugar reservado,
+   el ojito queda pegado al borde derecho */
+.unlock-dialog .login-dialog-prompt-entry,
+.unlock-dialog .login-dialog-prompt-entry:ltr {
+  min-height: 24px;
+  padding: 8px 14px 8px 20px;
+}
+
+.unlock-dialog .login-dialog-prompt-entry StIcon.peek-password {
+  icon-size: 16px;
+  padding: 0 6px;
+  color: #6B5D5D;
+}
+
+.unlock-dialog .login-dialog-prompt-entry StIcon.peek-password:hover {
+  color: #241A1C;
+}
+
 .login-dialog-prompt-entry:hover,
 .unlock-dialog .login-dialog-prompt-entry:hover {
   border-color: #6B5D5D;
@@ -205,7 +276,7 @@ stage {
 .unlock-dialog .login-dialog-prompt-entry:focus,
 .unlock-dialog StEntry:focus {
   border: 2px solid #CC2336;
-  box-shadow: none;
+  box-shadow: none !important;
 }
 
 .login-dialog-prompt-entry StLabel.hint-text,
@@ -221,7 +292,27 @@ stage {
   color: #FFFDFA;
   border: none;
   border-radius: 99px;
-  box-shadow: none;
+  box-shadow: none !important;
+}
+
+/* Al desbloquear, GNOME muestra el botón «seguir» solo a veces y cae encima
+   del ojito: lo ocultamos (Enter entra igual) */
+.unlock-dialog .login-dialog-button.next-button {
+  width: 0;
+  height: 0;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+}
+
+.unlock-dialog .login-dialog-button.next-button StIcon {
+  icon-size: 0;
+}
+
+.unlock-dialog .login-dialog-default-button-well,
+.unlock-dialog .login-dialog-default-button-well:ltr {
+  margin-right: 14px;
 }
 
 .unlock-dialog .login-dialog-button.next-button:hover,
