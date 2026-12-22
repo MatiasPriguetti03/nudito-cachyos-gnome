@@ -146,6 +146,7 @@ if command -v gsettings >/dev/null 2>&1; then
   fi
   gsettings set org.gnome.desktop.interface font-name 'DM Sans 11' || true
   gsettings set org.gnome.desktop.interface document-font-name 'DM Sans 11' || true
+  gsettings set org.gnome.desktop.interface enable-hot-corners true || true
   gsettings set org.gnome.desktop.wm.preferences titlebar-font 'Mulish Bold 11' || true
 
   gnome-extensions enable user-theme@gnome-shell-extensions.gcampax.github.com 2>/dev/null || true

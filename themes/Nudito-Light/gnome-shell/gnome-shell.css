@@ -591,6 +591,24 @@ stage {
 }
 
 /* ---------- Overview & Búsqueda ---------- */
+/* Esquina activa superior izquierda (hot corner): onda de hilo rojo con nudito */
+.ripple-box {
+  width: 64px;
+  height: 64px;
+  background-color: transparent;
+  background-image: url("esquina-hilo.svg");
+  background-size: 64px 64px;
+  background-repeat: no-repeat;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.ripple-box:rtl {
+  background-image: url("esquina-hilo-rtl.svg");
+  border-radius: 0;
+}
+
 #overviewGroup {
   background-color: #FAF5F0;
 }
