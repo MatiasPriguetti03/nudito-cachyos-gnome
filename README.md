@@ -1,6 +1,6 @@
 # Nudito × CachyOS GNOME
 
-Temática integral para **GNOME (46–49 / Libadwaita)** en **CachyOS**, inspirada fielmente en la identidad visual y las reglas de diseño para TDAH de **[Nudito](https://github.com/MatiasPriguetti03/nudito)**: superficies planas y cálidas, sin sombras decorativas ni degradados, tipografía **Mulish + DM Sans**, mucho aire y un único hilo rojo como acento.
+Temática integral para **GNOME (probado en GNOME 51 / Libadwaita)** en **CachyOS**, inspirada fielmente en la identidad visual y las reglas de diseño para TDAH de **[Nudito](https://github.com/MatiasPriguetti03/nudito)**: superficies planas y cálidas, sin sombras decorativas ni degradados, tipografía **Mulish + DM Sans**, mucho aire y un único hilo rojo como acento.
 
 > *«El nudito para acordarse. El hilo rojo que los une.»*
 
@@ -13,6 +13,11 @@ Temática integral para **GNOME (46–49 / Libadwaita)** en **CachyOS**, inspira
 
 ### Modo Oscuro (`#1B1416` · Hilo `#E8485C`)
 ![Escritorio CachyOS GNOME — Nudito Oscuro](previews/desktop-oscuro.jpg)
+
+### Antes y después en GNOME 51
+Capturas reales del Shell: a la izquierda el tema anterior y a la derecha el actual.
+
+![Comparación del tema en claro y oscuro](previews/antes-despues.png)
 
 ### Cursor «Hilo»
 ![Cursor Nudito sobre Claro y Oscuro](previews/cursores.png)

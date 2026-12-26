@@ -1,7 +1,9 @@
-@import url("resource:///org/gnome/shell/theme/gnome-shell.css");
+/* User Themes parte siempre de la base oscura de GNOME: sin la clara quedan
+   textos blancos sobre papel. */
+@import url("resource:///org/gnome/shell/theme/gnome-shell-light.css");
 
 /* ==========================================================================
-   Nudito-Light · GNOME Shell Theme (GNOME 46–49 / CachyOS)
+   Nudito-Light · GNOME Shell Theme (probado en GNOME 51 / CachyOS)
    Paleta: Papel #FAF5F0 · Blanco cálido #FFFDFA · Tinta #241A1C
            Borde #EBE1D9 · Hilo rojo #CC2336 · Rosa suave #FDE7E6
    ========================================================================== */
@@ -68,15 +70,6 @@ stage {
 #panel .system-status-icon,
 #panel .app-menu-icon {
   color: #241A1C;
-}
-
-#panel .workspace-dot {
-  background-color: #EBE1D9;
-  border-radius: 99px;
-}
-
-#panel .workspace-dot.active {
-  background-color: #CC2336;
 }
 
 /* ---------- Pantalla de bloqueo (Lock Screen · Nudito Claro) ----------
@@ -388,13 +381,15 @@ stage {
 }
 
 /* ---------- Menús emergentes y Quick Settings (Tarjetas Nudito) ---------- */
+/* -arrow-rise separa el menú de la barra y del borde de la pantalla;
+   la flecha no se dibuja */
 .popup-menu-boxpointer {
-  -arrow-border-radius: 18px;
-  -arrow-background-color: #FFFDFA;
-  -arrow-border-width: 1px;
-  -arrow-border-color: #EBE1D9;
+  -arrow-border-radius: 24px;
+  -arrow-background-color: transparent;
+  -arrow-border-width: 0px;
+  -arrow-border-color: transparent;
   -arrow-base: 0px;
-  -arrow-rise: 0px;
+  -arrow-rise: 10px;
 }
 
 .popup-menu-content,
@@ -438,8 +433,8 @@ stage {
 }
 
 .quick-toggle:checked {
-  background-color: #CC2336;
-  color: #FFFDFA;
+  background-color: #FDE7E6;
+  color: #A8182D;
   border-color: #CC2336;
 }
 
@@ -481,13 +476,13 @@ stage {
 .quick-toggle-has-menu .quick-toggle:checked,
 .quick-toggle-has-menu .quick-toggle-menu-button:checked,
 .quick-toggle-has-menu:checked .quick-toggle-menu-button:hover {
-  background-color: #CC2336;
-  color: #FFFDFA;
+  background-color: #FDE7E6;
+  color: #A8182D;
   border-color: #CC2336;
 }
 
 .quick-toggle-has-menu:checked .quick-toggle-separator {
-  background-color: #FFFDFA;
+  background-color: #CC2336;
 }
 
 .quick-toggle .quick-toggle-title {
@@ -515,28 +510,6 @@ stage {
   border-radius: 20px;
   color: #241A1C;
   box-shadow: none;
-}
-
-.calendar-day-base {
-  color: #241A1C;
-  border-radius: 99px;
-}
-
-.calendar-day-base:hover {
-  background-color: #FDE7E6;
-  color: #A8182D;
-}
-
-.calendar-today,
-.calendar-today:selected {
-  background-color: #CC2336;
-  color: #FFFDFA;
-  font-family: "Mulish", sans-serif;
-  font-weight: 800;
-}
-
-.calendar-other-month-day {
-  color: #6B5D5D;
 }
 
 /* ---------- Avisos / Notificaciones ---------- */
@@ -574,7 +547,7 @@ stage {
   padding: 6px 8px;
 }
 
-.dash-item-container .app-well-app-running-dot {
+.dash-item-container .app-grid-running-dot {
   background-color: #CC2336;
   width: 10px;
   height: 2px;
@@ -657,4 +630,281 @@ stage {
   background-color: #FDE7E6;
   color: #A8182D;
   border-radius: 18px;
+}
+
+/* ==========================================================================
+   GNOME 51 · componentes que quedaban con los grises fríos de Adwaita
+   ========================================================================== */
+
+/* Espacios de trabajo: GNOME distingue el activo por ancho y opacidad */
+#panel .panel-button#panelActivities .workspace-dot,
+#panel:overview .panel-button#panelActivities .workspace-dot {
+  background-color: #241A1C;
+}
+
+/* El reloj abierto usa el mismo énfasis que el resto de la barra */
+#panel .panel-button.clock-display:hover .clock,
+#panel .panel-button.clock-display:active .clock,
+#panel .panel-button.clock-display:checked .clock {
+  background-color: transparent;
+  box-shadow: none;
+  color: #A8182D;
+}
+
+/* Botones redondos y secundarios */
+.icon-button,
+.message-list .message-list-clear-button,
+.message .message-header .message-expand-button,
+.message .message-header .message-close-button,
+.calendar .calendar-month-header .pager-button,
+.calendar .calendar-month-header .calendar-month-label {
+  background-color: #FAF5F0;
+  color: #241A1C;
+  box-shadow: none;
+}
+
+.icon-button:hover,
+.icon-button:active,
+.icon-button:checked,
+.message-list .message-list-clear-button:hover,
+.message .message-header .message-expand-button:hover,
+.message .message-header .message-close-button:hover,
+.calendar .calendar-month-header .pager-button:hover {
+  background-color: #FDE7E6;
+  color: #A8182D;
+}
+
+/* Submenús de Ajustes rápidos y de los menús comunes */
+.quick-toggle-menu,
+.quick-toggle-menu:hover,
+.popup-sub-menu {
+  background-color: #FAF5F0;
+  color: #241A1C;
+  border: 1px solid #EBE1D9;
+  box-shadow: none;
+}
+
+.quick-toggle-menu {
+  border-radius: 20px;
+}
+
+.quick-toggle-menu .header .icon {
+  background-color: #FFFDFA;
+  color: #241A1C;
+}
+
+.quick-toggle-menu .header .icon.active {
+  background-color: #FDE7E6;
+  color: #A8182D;
+}
+
+/* Calendario: números sobre papel, sin pastillas; hoy es lo único en rojo */
+.message-list {
+  background-color: transparent;
+  border: none;
+}
+
+.calendar {
+  padding: 10px;
+}
+
+.calendar .calendar-day,
+.calendar .calendar-day-heading,
+.calendar .calendar-day-heading:insensitive {
+  background-color: transparent;
+  color: #241A1C;
+}
+
+.calendar .calendar-day-heading,
+.calendar .calendar-day-heading:insensitive,
+.calendar .calendar-weekend,
+.calendar .calendar-other-month {
+  color: #6B5D5D;
+}
+
+.calendar .calendar-day:hover,
+.calendar .calendar-day:selected,
+.calendar .calendar-day:active {
+  background-color: #FDE7E6;
+  color: #A8182D;
+}
+
+.calendar .calendar-day.calendar-today,
+.calendar .calendar-day.calendar-today:hover,
+.calendar .calendar-day.calendar-today:selected {
+  background-color: #CC2336;
+  color: #FFFDFA;
+}
+
+.datemenu-today-button {
+  background-color: transparent;
+  border: none;
+}
+
+.events-button,
+.world-clocks-button,
+.weather-button {
+  background-color: #FAF5F0;
+  color: #241A1C;
+  border: 1px solid #EBE1D9;
+  border-radius: 20px;
+}
+
+.events-button:hover,
+.world-clocks-button:hover,
+.weather-button:hover {
+  background-color: #FDE7E6;
+  color: #241A1C;
+}
+
+/* Diálogos: apagar, ejecutar, contraseñas y permisos */
+.modal-dialog {
+  background-color: #FFFDFA;
+  color: #241A1C;
+  border: 2px solid #EBE1D9;
+  border-radius: 28px;
+  box-shadow: none;
+}
+
+.modal-dialog StEntry,
+.run-dialog .run-dialog-entry {
+  background-color: #FAF5F0;
+  color: #241A1C;
+  border: 2px solid #EBE1D9;
+  border-radius: 99px;
+  padding: 10px 18px;
+  box-shadow: none !important;
+}
+
+.modal-dialog StEntry:focus,
+.run-dialog .run-dialog-entry:focus {
+  border-color: #CC2336;
+}
+
+.modal-dialog .modal-dialog-button-box .modal-dialog-button {
+  background-color: #FAF5F0;
+  color: #241A1C;
+  border: 1px solid #EBE1D9;
+  border-radius: 99px;
+}
+
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:hover {
+  background-color: #FDE7E6;
+  color: #A8182D;
+}
+
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:default {
+  background-color: #CC2336;
+  color: #FFFDFA;
+  border-color: #CC2336;
+}
+
+/* Vista general: el escritorio se recorta del fondo con un borde fino */
+.workspace-background {
+  box-shadow: 0 0 0 2px #EBE1D9;
+}
+
+.workspace-thumbnails .workspace-thumbnail {
+  background-color: #FFFDFA;
+  border: 1px solid #EBE1D9;
+  border-radius: 8px;
+}
+
+.search-section-content {
+  background-color: #FFFDFA;
+  color: #241A1C;
+  border: 2px solid #EBE1D9;
+}
+
+/* GNOME escribe siempre en blanco en la vista general */
+#overviewGroup .overview-tile,
+#overviewGroup .grid-search-result,
+#overviewGroup .list-search-result,
+#overviewGroup .list-search-result-title,
+#overviewGroup .search-provider-icon,
+#overviewGroup .list-search-provider-details,
+#overviewGroup .search-statustext,
+#overviewGroup .page-indicator .page-indicator-icon,
+#overviewGroup .page-navigation-arrow,
+#dash .show-apps,
+#dash .show-apps .overview-icon,
+#dash .show-apps .show-apps-icon {
+  color: #241A1C;
+}
+
+#overviewGroup .page-indicator .page-indicator-icon {
+  background-color: #241A1C;
+}
+
+#overviewGroup .page-navigation-arrow {
+  background-color: #FFFDFA;
+  border: 2px solid #EBE1D9;
+}
+
+#overviewGroup .page-navigation-arrow > StIcon {
+  color: #241A1C;
+}
+
+#overviewGroup .page-navigation-arrow:hover > StIcon {
+  color: #A8182D;
+}
+
+#overviewGroup .page-navigation-arrow:hover {
+  background-color: #FDE7E6;
+  color: #A8182D;
+}
+
+#overviewGroup .list-search-result-description {
+  color: #6B5D5D;
+}
+
+#overviewGroup .overview-tile:hover,
+#overviewGroup .overview-tile:selected,
+#dash .dash-item-container .overview-tile:hover .overview-icon,
+#dash .dash-item-container .show-apps:hover .overview-icon {
+  background-color: #FDE7E6;
+}
+
+.search-section-content .list-search-result:hover,
+.search-section-content .list-search-result:selected,
+.search-section-content .search-provider-icon:hover {
+  background-color: #FDE7E6;
+  color: #241A1C;
+}
+
+.window-caption {
+  background-color: #241A1C;
+  color: #FAF5F0;
+  border: none;
+}
+
+.window-close {
+  background-color: #FFFDFA;
+  color: #241A1C;
+  border: 2px solid #EBE1D9;
+  box-shadow: none;
+}
+
+.window-close:hover {
+  background-color: #FDE7E6;
+  color: #A8182D;
+}
+
+.app-folder,
+.app-folder-dialog {
+  background-color: #FFFDFA;
+  color: #241A1C;
+  border: 2px solid #EBE1D9;
+}
+
+.app-folder-dialog .folder-name-container .folder-name-entry {
+  background-color: #FAF5F0;
+  color: #241A1C;
+}
+
+/* Captura de pantalla */
+.screenshot-ui-panel {
+  background-color: #FFFDFA;
+  color: #241A1C;
+  border: 2px solid #EBE1D9;
 }
